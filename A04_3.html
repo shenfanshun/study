@@ -1,0 +1,2011 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>臺酒行銷企劃歷屆必背重點</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #212032;
+    --muted: #605a70;
+    --accent: #493880;
+    --accent-deep: #382763;
+    --soft: #eee8fb;
+    --canvas: #f6f4fa;
+    --sheet: #fff;
+    --rule: #ded9e9;
+    --green: #216447;
+    --green-bg: #eaf5ee;
+    --red: #9a3448;
+    --red-bg: #fbecf0;
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--canvas); line-height: 1.65; }
+  button, input { font: inherit; }
+  button { cursor: pointer; }
+  button:focus-visible, a:focus-visible, summary:focus-visible, h1:focus-visible, h2:focus-visible {
+    outline: 3px solid #795ed0; outline-offset: 3px;
+  }
+  [hidden] { display: none !important; }
+  .wrap { width: min(100% - 40px, 900px); margin-inline: auto; }
+  .mast { background: var(--sheet); border-bottom: 1px solid var(--rule); }
+  .mast .wrap { min-height: 68px; display: flex; align-items: center; gap: 14px; justify-content: space-between; }
+  .mast-title { font-weight: 800; color: var(--accent-deep); letter-spacing: .035em; }
+  .mast-end { color: var(--muted); font-size: .91rem; text-align: right; }
+  main.wrap { padding-block: 42px 22px; min-height: 53vh; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.19; letter-spacing: -.035em; }
+  h2 { font-size: clamp(1.22rem, 3vw, 1.64rem); line-height: 1.5; }
+  .intro {
+    padding: clamp(22px, 5vw, 48px);
+    background: linear-gradient(120deg, #fff 12%, #eee7fc 100%);
+    border: 1px solid var(--rule); border-radius: 24px;
+  }
+  .intro p { color: var(--muted); margin-top: 13px; }
+  .modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+  .mode { padding: 20px; min-height: 108px; background: var(--sheet); text-align: left; color: var(--ink);
+    border: 1px solid var(--rule); border-radius: 17px; display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; align-content: center; }
+  .mode:hover { border-color: var(--accent); background: #fcfaff; }
+  .mode strong { display: block; font-size: 1.12rem; }
+  .mode small { font-size: .87rem; color: var(--muted); grid-row: 2; }
+  .mode span { grid-column: 2; grid-row: 1 / 3; align-self: center; color: var(--accent); font-size: 1.25rem; }
+  .mode.mixed { border-color: #beafe1; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .bar + .bar { margin-top: 8px; }
+  .round-title { color: var(--accent-deep); font-weight: 800; }
+  .muted { color: var(--muted); }
+  progress { display: block; width: 100%; height: 8px; border: none; border-radius: 8px; overflow: hidden; background: #e7e1f1; margin: 9px 0 16px; }
+  progress::-webkit-progress-bar { background: #e7e1f1; }
+  progress::-webkit-progress-value { background: var(--accent); }
+  progress::-moz-progress-bar { background: var(--accent); }
+  .jump { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 7px; margin-bottom: 18px; }
+  .jump button { min-width: 0; min-height: 41px; padding: 3px; background: var(--sheet); color: var(--muted); border: 1px solid var(--rule);
+    border-radius: 9px; font-variant-numeric: tabular-nums; }
+  .jump button.answered { background: var(--soft); color: var(--accent-deep); border-color: #cbbce8; font-weight: 700; }
+  .jump button[aria-current="step"] { color: white; background: var(--accent-deep); border-color: var(--accent-deep); font-weight: 800; }
+  .surface { background: var(--sheet); border: 1px solid var(--rule); border-radius: 20px; padding: clamp(17px, 4vw, 34px); }
+  #position { color: var(--accent); font-weight: 750; font-size: .96rem; margin-bottom: 8px; }
+  fieldset { padding: 0; margin: 19px 0 0; border: none; min-width: 0; }
+  .sr-only, .choice input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+    clip-path: inset(50%); clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .option { display: flex; width: 100%; align-items: flex-start; gap: 12px; min-height: 50px; padding: 10px 13px; border: 1px solid var(--rule);
+    border-radius: 12px; background: #faf9fd; cursor: pointer; }
+  .choice + .choice { margin-top: 9px; }
+  .option:hover { border-color: #8a75b4; }
+  .choice input:checked + .option { background: var(--soft); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .choice input:focus-visible + .option { outline: 3px solid #795ed0; outline-offset: 3px; }
+  .letter { display: grid; place-items: center; width: 27px; min-width: 27px; height: 27px; border-radius: 7px; background: var(--sheet);
+    border: 1px solid var(--rule); font-weight: 800; color: var(--accent-deep); line-height: 1; margin-top: 1px; }
+  .choice input:checked + .option .letter { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .question-actions { margin-top: 17px; }
+  .question-actions #submit, .question-actions #confirm-submit { margin-left: auto; }
+  .button { border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); border-radius: 10px; padding: 8px 15px; min-height: 43px;
+    font-weight: 700; }
+  .button:hover:not(:disabled) { border-color: var(--accent); }
+  .button.primary { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .button.primary:hover { background: var(--accent-deep); }
+  .button:disabled { opacity: .46; cursor: default; }
+  .text-button { border: 0; border-radius: 6px; padding: 4px 1px; background: none; color: var(--accent-deep); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .note { padding: 13px 16px; margin-top: 16px; background: #fff9ed; border: 1px solid #eed4a2; border-radius: 12px; color: #5d431c; }
+  .note .actions { margin-top: 9px; }
+  .score { font-size: clamp(2.25rem, 7vw, 3.7rem); line-height: 1.1; color: var(--accent-deep); font-weight: 850; }
+  .score small { font-size: .44em; color: var(--muted); font-weight: 650; }
+  #score-note { margin-top: 8px; }
+  #results-actions { margin-top: 17px; }
+  .review-top { margin-top: 24px; margin-bottom: 12px; }
+  .review { display: grid; gap: 9px; }
+  details { background: var(--sheet); border: 1px solid var(--rule); border-radius: 13px; }
+  summary { cursor: pointer; list-style: none; display: flex; gap: 10px; align-items: flex-start; padding: 13px 15px; border-radius: 12px; font-weight: 700; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; margin-left: auto; color: var(--accent); }
+  details[open] summary::after { content: "−"; }
+  .tag { flex: 0 0 auto; font-size: .78rem; padding: 1px 7px; border-radius: 5px; background: #eeeaf4; color: var(--muted); margin-top: 3px; }
+  .tag.ok { color: var(--green); background: var(--green-bg); }
+  .tag.wrong { color: var(--red); background: var(--red-bg); }
+  .tag + span { flex: 1; }
+  .detail { padding: 0 15px 14px; border-top: 1px solid var(--rule); }
+  .detail p { margin-top: 7px; }
+  .review-choices { margin: 8px 0 0; padding-left: 24px; list-style-type: upper-alpha; }
+  .review-choices li { padding-left: 4px; }
+  .right-answer { color: var(--green); font-weight: 750; }
+  .wrong-answer { color: var(--red); }
+  footer.wrap { border-top: 1px solid var(--rule); padding-block: 14px 25px; color: var(--muted); font-size: .88rem; }
+  footer a { color: var(--accent-deep); }
+  @media (max-width: 610px) {
+    .wrap { width: calc(100% - 26px); }
+    .mast .wrap { min-height: 56px; gap: 6px; }
+    .mast-title { font-size: .93rem; }
+    .mast-end { font-size: .79rem; }
+    main.wrap { padding-top: 24px; }
+    .modes { grid-template-columns: 1fr; gap: 9px; margin-top: 13px; }
+    .mode { min-height: 73px; padding: 12px 15px; }
+    .jump { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-bottom: 12px; }
+    summary { gap: 7px; padding-inline: 11px; }
+  }
+  .study-status { color: var(--accent-deep); font-weight: 700; margin: 16px 0 0; }
+  .recall-switch { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); cursor: pointer; }
+  .recall-switch input { width: 16px; height: 16px; accent-color: var(--accent); }
+  .reveal { margin-top: 15px; }
+  .feedback { margin-top: 17px; padding: 12px 15px; border-radius: 11px; background: var(--green-bg); border: 1px solid #c0e3cd; }
+  .feedback.missed { background: #fff7e8; border-color: #edd7a8; }
+  .feedback p + p { margin-top: 4px; }
+  .feedback .answer-code { color: var(--muted); font-size: .9rem; }
+  .choice input:disabled + .option { cursor: default; }
+  .choice input:disabled + .option:hover { border-color: var(--rule); }
+  .choice input:disabled:checked + .option:hover { border-color: var(--accent); }
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <div class="mast-title">臺灣菸酒行銷企劃</div>
+  <div class="mast-end">102～114 年歷屆考點</div>
+</div></header>
+<main class="wrap">
+  <noscript><p class="note">請下載 HTML 後，以 Edge、Chrome 或 Safari 開啟並啟用 JavaScript。</p></noscript>
+  <section id="home" aria-labelledby="home-title">
+    <div class="intro">
+      <h1 id="home-title" tabindex="-1">歷屆必背重點</h1>
+      <p>100 題背誦練習，每輪抽 10 題。點選後立即看必背答案，答錯的重點會優先再出現。</p>
+    </div>
+    <p id="study-status" class="study-status" aria-live="polite"></p>
+    <p id="storage-note" class="muted" hidden>此瀏覽器只保留本次開啟的練習紀錄。</p>
+    <div class="modes" aria-label="選擇練習範圍">
+      <button type="button" class="mode" data-mode="marketing"><strong>行銷管理</strong><small>50 題中抽 10 題</small><span aria-hidden="true">→</span></button>
+      <button type="button" class="mode" data-mode="behavior"><strong>消費者行為</strong><small>50 題中抽 10 題</small><span aria-hidden="true">→</span></button>
+      <button type="button" class="mode mixed" data-mode="mixed"><strong>兩科混合</strong><small>各抽 5 題，共 10 題</small><span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+  <section id="quiz" hidden aria-labelledby="question">
+    <div class="bar"><p class="round-title" id="round-mode"></p><button type="button" class="text-button" id="return-home">回選科</button></div>
+    <div class="bar"><p class="muted" id="answered-count" aria-live="polite">已答 0／10</p><label class="recall-switch"><input type="checkbox" id="recall-mode"> 先遮住選項</label></div>
+    <progress id="progress" max="10" value="0" aria-label="作答進度"></progress>
+    <nav class="jump" id="jump" aria-label="跳至題目"></nav>
+    <article class="surface">
+      <p id="position"></p>
+      <h2 id="question" tabindex="-1"></h2>
+      <button type="button" class="button reveal" id="reveal" hidden>顯示選項</button>
+      <fieldset id="options-field" aria-labelledby="question"><legend class="sr-only">請選一個答案</legend><div id="choices"></div></fieldset>
+      <div id="feedback" class="feedback" role="status" hidden></div>
+    </article>
+    <div class="actions question-actions">
+      <button type="button" class="button" id="prev">上一題</button>
+      <button type="button" class="button" id="next">下一題</button>
+      <button type="button" class="button primary" id="submit">完成本輪</button>
+    </div>
+    <div id="incomplete" class="note" hidden>
+      <p id="incomplete-text"></p>
+      <div class="actions">
+        <button type="button" class="button" id="back-to-question">前往未答題</button>
+        <button type="button" class="button primary" id="confirm-submit">結束本輪</button>
+      </div>
+    </div>
+  </section>
+  <section id="results" hidden aria-labelledby="results-title">
+    <div class="surface">
+      <h2 id="results-title" tabindex="-1">本輪複習</h2>
+      <p id="score" class="score"></p>
+      <p id="score-note" class="muted"></p>
+      <div class="actions" id="results-actions">
+        <button type="button" class="button primary" id="retry">再刷 10 題</button>
+        <button type="button" class="button" id="results-home">回選科</button>
+      </div>
+    </div>
+    <div class="bar review-top"><h2>逐題必背答案</h2><button type="button" class="text-button" id="toggle-reviews">展開全部</button></div>
+    <div class="review" id="review-list"></div>
+  </section>
+</main>
+<footer class="wrap">題目依 <a href="https://chatgpt.com/library?file_id=libfile_aa1f90a8af908191925ad3742981ba43&amp;account_id=personal" target="_blank" rel="noopener">臺酒 102～114 年考點整理</a> 與 <a href="https://chatgpt.com/library?file_id=libfile_f48b7a6147548191af8348c1f3ec79a8&amp;account_id=personal" target="_blank" rel="noopener">110～114 年申論必背答案</a> 整理。</footer>
+<script id="question-bank" type="application/json">
+{
+  "marketing": [
+    {
+      "id": "M01",
+      "subject": "marketing",
+      "reference": "107 年第 1 題",
+      "topic": "行銷組合",
+      "prompt": "傳統行銷組合 4P 是哪四個？",
+      "choices": [
+        "產品、價格、通路、推廣",
+        "產品、價格、流程、推廣",
+        "產品、定位、通路、推廣",
+        "產品、價格、通路、實體證據"
+      ],
+      "answer": 0,
+      "explanation": "產品 Product、價格 Price、通路 Place、推廣 Promotion。"
+    },
+    {
+      "id": "M02",
+      "subject": "marketing",
+      "reference": "103 年第 4 題",
+      "topic": "STP",
+      "prompt": "STP 的三個步驟依序是什麼？",
+      "choices": [
+        "市場區隔 → 選擇目標市場 → 定位",
+        "市場區隔 → 定位 → 選擇目標市場",
+        "選擇目標市場 → 市場區隔 → 定位",
+        "定位 → 市場區隔 → 選擇目標市場"
+      ],
+      "answer": 0,
+      "explanation": "Segmentation 市場區隔 → Targeting 目標市場選擇 → Positioning 定位。"
+    },
+    {
+      "id": "M03",
+      "subject": "marketing",
+      "reference": "111 年第 2 題",
+      "topic": "市場區隔",
+      "prompt": "消費者市場的四大區隔變數是哪些？",
+      "choices": [
+        "地理、人口統計、心理、行為",
+        "地理、人口統計、媒體、行為",
+        "產品、人口統計、心理、行為",
+        "地理、人口統計、心理、通路"
+      ],
+      "answer": 0,
+      "explanation": "地理看地區。人口統計看年齡等特徵。心理看生活型態等。行為看使用率、追求利益或購買時機等。"
+    },
+    {
+      "id": "M04",
+      "subject": "marketing",
+      "reference": "105 年第 2 題",
+      "topic": "有效市場區隔",
+      "prompt": "有效市場區隔應具備哪五項條件？",
+      "choices": [
+        "可衡量、足量、可接近、可區別、可執行",
+        "可衡量、足量、可接近、可區別、可轉讓",
+        "可衡量、足量、可接近、可試用、可執行",
+        "可衡量、相容、可接近、可區別、可執行"
+      ],
+      "answer": 0,
+      "explanation": "可衡量性、足量性、可接近性、可區別性、可執行性。"
+    },
+    {
+      "id": "M05",
+      "subject": "marketing",
+      "reference": "111 年第 2 題",
+      "topic": "目標市場評估",
+      "prompt": "選擇目標市場時，主要評估哪三項？",
+      "choices": [
+        "區隔規模與成長性、區隔結構吸引力、企業目標與資源",
+        "區隔規模與成長性、產品類型、推廣工具成本",
+        "區隔結構吸引力、品牌識別、消費者忠誠類型",
+        "區隔規模與成長性、配銷廣度、剩餘庫存量"
+      ],
+      "answer": 0,
+      "explanation": "區隔規模與成長性、區隔結構吸引力（如競爭與替代品）、企業目標與資源。"
+    },
+    {
+      "id": "M06",
+      "subject": "marketing",
+      "reference": "112 年第 1 題",
+      "topic": "目標市場策略",
+      "prompt": "歷屆題本的三種基本目標市場策略是哪些？",
+      "choices": [
+        "無差異行銷、差異化行銷、集中行銷",
+        "大量行銷、差異化行銷、無差異行銷",
+        "無差異行銷、集中行銷、銷售促銷",
+        "差異化行銷、集中行銷、密集配銷"
+      ],
+      "answer": 0,
+      "explanation": "無差異：一套組合服務整體市場。差異化：為不同目標區隔設計不同組合。集中：資源集中於一個或少數區隔。"
+    },
+    {
+      "id": "M07",
+      "subject": "marketing",
+      "reference": "104 年第 4 題",
+      "topic": "目標市場策略",
+      "prompt": "集中行銷的重點是什麼？",
+      "choices": [
+        "集中資源服務一個或少數區隔",
+        "用相同組合服務整個市場",
+        "為多個目標區隔分別配置行銷組合",
+        "在每一地區指定一個獨家配銷商"
+      ],
+      "answer": 0,
+      "explanation": "集中行銷聚焦一個或少數區隔，可強化專業與資源運用，但風險較集中。104 年也考三種策略的優缺點。"
+    },
+    {
+      "id": "M08",
+      "subject": "marketing",
+      "reference": "104 年第 3 題",
+      "topic": "行銷管理哲學",
+      "prompt": "五種行銷管理哲學是哪五種？",
+      "choices": [
+        "生產、產品、銷售、行銷、社會行銷觀念",
+        "生產、價格、銷售、行銷、社會行銷觀念",
+        "生產、產品、促銷、定位、社會行銷觀念",
+        "產品、銷售、推式、拉式、社會行銷觀念"
+      ],
+      "answer": 0,
+      "explanation": "生產重效率、產品重品質與性能、銷售重推銷、行銷重目標顧客需求、社會行銷兼顧長期社會福祉。"
+    },
+    {
+      "id": "M09",
+      "subject": "marketing",
+      "reference": "113 年第 3 題",
+      "topic": "總體環境",
+      "prompt": "總體行銷環境的六種力量是哪一組？",
+      "choices": [
+        "人口統計、經濟、社會文化、政治法律、科技、自然",
+        "人口統計、經濟、顧客、政治法律、科技、自然",
+        "人口統計、經濟、社會文化、政治法律、供應商、自然",
+        "人口統計、經濟、社會文化、競爭者、科技、自然"
+      ],
+      "answer": 0,
+      "explanation": "人口統計、經濟、社會文化、政治法律、科技、自然環境。"
+    },
+    {
+      "id": "M10",
+      "subject": "marketing",
+      "reference": "113 年第 3 題",
+      "topic": "個體環境",
+      "prompt": "下列哪一組都屬於企業的個體行銷環境？",
+      "choices": [
+        "供應商、顧客、競爭者",
+        "供應商、顧客、總體經濟",
+        "社會文化、顧客、競爭者",
+        "政治法律、供應商、競爭者"
+      ],
+      "answer": 0,
+      "explanation": "筆記 Ch3 九類：供應商、行銷中間機構、財務機構、顧客、競爭者、工會、特殊利益團體、社區、股東。"
+    },
+    {
+      "id": "M11",
+      "subject": "marketing",
+      "reference": "113 年第 2 題",
+      "topic": "資料來源",
+      "prompt": "「為解決當前研究問題而新蒐集」是哪種資料？",
+      "choices": [
+        "初級資料",
+        "內部次級資料",
+        "外部次級資料",
+        "歷史交易資料"
+      ],
+      "answer": 0,
+      "explanation": "初級資料為本次研究新蒐集。次級資料為先前已蒐集、目前取來使用的資料。"
+    },
+    {
+      "id": "M12",
+      "subject": "marketing",
+      "reference": "113 年第 2 題",
+      "topic": "行銷研究方法",
+      "prompt": "原題指定說明的三種蒐集資料方法是哪一組？",
+      "choices": [
+        "問卷調查訪談法、觀察法、實驗法",
+        "問卷調查訪談法、觀察法、差別定價法",
+        "問卷調查訪談法、實驗法、目標任務法",
+        "觀察法、內容曝光、實驗法"
+      ],
+      "answer": 0,
+      "explanation": "詢問受訪者是調查訪談。記錄實際行為是觀察。操弄條件並比較結果是實驗。"
+    },
+    {
+      "id": "M13",
+      "subject": "marketing",
+      "reference": "109 年第 4 題",
+      "topic": "線上行銷研究",
+      "prompt": "線上行銷研究常見的優點與限制是哪一組？",
+      "choices": [
+        "便於快速蒐集，但須注意樣本代表性",
+        "便於快速蒐集，因此樣本必具代表性",
+        "只能取得次級資料，但容易控制樣本來源",
+        "無法接觸異地受訪者，但容易驗證填答者身分"
+      ],
+      "answer": 0,
+      "explanation": "常見優點：蒐集快、接觸範圍廣、成本可較低。限制：自選偏差、非網路使用者較難覆蓋、身分與填答品質須檢核。"
+    },
+    {
+      "id": "M14",
+      "subject": "marketing",
+      "reference": "103 年第 2 題",
+      "topic": "行銷競爭策略",
+      "prompt": "防禦性行銷的主要目的為何？",
+      "choices": [
+        "保護既有市場地位並降低顧客流失",
+        "集中挑戰競爭者的主力市場",
+        "優先攻打競爭者未充分服務的區隔",
+        "繞開競爭者主力以開拓另一市場"
+      ],
+      "answer": 0,
+      "explanation": "防禦性行銷重在保有市場地位與顧客。侵略性策略著重爭取競爭者的市場或搶占新機會。"
+    },
+    {
+      "id": "M15",
+      "subject": "marketing",
+      "reference": "102 年第 2 題",
+      "topic": "消費性產品分類",
+      "prompt": "依購買行為分類，四種消費性產品為何？",
+      "choices": [
+        "便利品、選購品、特殊品、非追求品",
+        "便利品、選購品、耐久品、非追求品",
+        "便利品、消耗品、特殊品、非追求品",
+        "便利品、選購品、原料品、特殊品"
+      ],
+      "answer": 0,
+      "explanation": "便利品重取得方便。選購品通常會比較。特殊品願意特別找尋。非追求品平時較不會主動考慮。"
+    },
+    {
+      "id": "M16",
+      "subject": "marketing",
+      "reference": "107 年第 2 題",
+      "topic": "產品核心利益",
+      "prompt": "產品的「核心利益」指什麼？",
+      "choices": [
+        "顧客真正要取得的基本效用",
+        "產品的可辨識包裝與款式",
+        "產品經由零售商提供的退換貨服務",
+        "消費者為產品支付的實際價格"
+      ],
+      "answer": 0,
+      "explanation": "核心利益是顧客真正想獲得的效用。品牌、外觀、包裝屬實體產品，保固與售後支援可屬附加產品。"
+    },
+    {
+      "id": "M17",
+      "subject": "marketing",
+      "reference": "112 年第 2 題",
+      "topic": "產品生命週期",
+      "prompt": "產品生命週期依序分為哪四階段？",
+      "choices": [
+        "導入 → 成長 → 成熟 → 衰退",
+        "導入 → 成熟 → 成長 → 衰退",
+        "成長 → 導入 → 成熟 → 衰退",
+        "導入 → 成長 → 衰退 → 成熟"
+      ],
+      "answer": 0,
+      "explanation": "導入期、成長期、成熟期、衰退期。辨認時同時看銷量變化、競爭程度與各階段任務。"
+    },
+    {
+      "id": "M18",
+      "subject": "marketing",
+      "reference": "112 年第 2 題",
+      "topic": "生命週期策略",
+      "prompt": "導入、成長、成熟、衰退四期的策略重點，何者配對正確？",
+      "choices": [
+        "導入期建立知名度與促進試用",
+        "成長期縮減通路並清理庫存",
+        "成熟期以讓顧客初次認識產品為唯一重點",
+        "衰退期全面擴張通路並加大所有品項投資"
+      ],
+      "answer": 0,
+      "explanation": "導入：知名度與試用。成長：擴展通路、建立差異。成熟：維持市占及獲利。衰退：評估維持、收割、更新或退出。"
+    },
+    {
+      "id": "M19",
+      "subject": "marketing",
+      "reference": "104 年第 2 題",
+      "topic": "創新採用者",
+      "prompt": "依採用時間由早到晚，五類創新採用者怎麼排？",
+      "choices": [
+        "創新者 → 早期採用者 → 早期大眾 → 晚期大眾 → 落後者",
+        "早期採用者 → 創新者 → 早期大眾 → 晚期大眾 → 落後者",
+        "創新者 → 早期大眾 → 早期採用者 → 晚期大眾 → 落後者",
+        "創新者 → 早期採用者 → 晚期大眾 → 早期大眾 → 落後者"
+      ],
+      "answer": 0,
+      "explanation": "創新者、早期採用者、早期大眾、晚期大眾、落後者，順序看採用時間。"
+    },
+    {
+      "id": "M20",
+      "subject": "marketing",
+      "reference": "104 年第 2 題",
+      "topic": "創新擴散特性",
+      "prompt": "影響創新採用速度的五項產品特性為何？",
+      "choices": [
+        "相對優勢、相容性、複雜性、可試用性、可觀察性",
+        "相對優勢、相容性、複雜性、可試用性、足量性",
+        "相對優勢、可接近性、複雜性、可試用性、可觀察性",
+        "相對優勢、相容性、可執行性、可試用性、可觀察性"
+      ],
+      "answer": 0,
+      "explanation": "相對優勢、相容性、複雜性、可試用性、可觀察性。複雜程度愈低，通常愈有利於採用。"
+    },
+    {
+      "id": "M21",
+      "subject": "marketing",
+      "reference": "102 年第 3 題",
+      "topic": "品牌策略",
+      "prompt": "本題比較的三種多產品品牌命名策略是哪一組？",
+      "choices": [
+        "個別品牌、家族品牌、混合品牌",
+        "家族品牌、混合品牌、密集配銷",
+        "個別品牌、家族品牌、通路廣度",
+        "個別品牌、混合品牌、推式策略"
+      ],
+      "answer": 0,
+      "explanation": "個別品牌：各產品使用自己的品牌。家族品牌：多項產品共用品牌。混合品牌：結合企業或家族名稱與個別產品名稱。"
+    },
+    {
+      "id": "M22",
+      "subject": "marketing",
+      "reference": "110 年第 3 題",
+      "topic": "家族與個別品牌",
+      "prompt": "家族品牌的典型優點與缺點為何？",
+      "choices": [
+        "可借用既有知名度，但單品問題可能波及同系列",
+        "能隔離單品聲譽風險，但每品項須重新建立品牌",
+        "可借用既有知名度，且同系列完全隔離風險",
+        "能為每項產品獨立定位，且只需建立單一品牌形象"
+      ],
+      "answer": 0,
+      "explanation": "家族品牌共享知名度和推廣成本，也共享風險。個別品牌利於分別定位和隔離風險，但各品牌須投入建立成本。"
+    },
+    {
+      "id": "M23",
+      "subject": "marketing",
+      "reference": "112 年第 4 題",
+      "topic": "通路自有品牌",
+      "prompt": "通路發展自有品牌的主要原因是哪一組？",
+      "choices": [
+        "提高毛利、通路差異化、提高忠誠與議價能力",
+        "降低議價能力、放棄定價權、縮小商品差異",
+        "提高毛利、統一與競爭通路的商品、放棄規格掌握",
+        "提升品牌辨識、將定價權交給製造商、減少顧客忠誠"
+      ],
+      "answer": 0,
+      "explanation": "五項原因：提高毛利、做出通路差異、增加顧客對通路的忠誠、提高與製造商品牌的議價能力、掌握規格與定價。"
+    },
+    {
+      "id": "M24",
+      "subject": "marketing",
+      "reference": "103 年第 1 題",
+      "topic": "差別定價",
+      "prompt": "哪一組是差別定價的常見依據？",
+      "choices": [
+        "顧客群、產品形式、地點、時間",
+        "固定成本、變動成本、邊際成本、沉沒成本",
+        "導入期、成長期、成熟期、衰退期",
+        "廣告、促銷、公關、人員銷售"
+      ],
+      "answer": 0,
+      "explanation": "差別定價可依顧客群、產品形式、地點及時間等訂不同價格，價差並非單純由成本差異決定。"
+    },
+    {
+      "id": "M25",
+      "subject": "marketing",
+      "reference": "107 年第 3 題",
+      "topic": "加成定價",
+      "prompt": "「成本加成率」與「售價加成率」分別以何者為基準？",
+      "choices": [
+        "單位成本、單位售價",
+        "單位售價、單位成本",
+        "固定成本、變動成本",
+        "單位利潤、單位售價"
+      ],
+      "answer": 0,
+      "explanation": "成本加成：售價＝單位成本 ×（1＋加成率）。售價加成：售價＝單位成本 ÷（1－售價加成率）。"
+    },
+    {
+      "id": "M26",
+      "subject": "marketing",
+      "reference": "107 年第 3 題",
+      "topic": "損益兩平",
+      "prompt": "損益兩平銷量的公式是什麼？",
+      "choices": [
+        "固定成本 ÷（單位售價－單位變動成本）",
+        "變動成本 ÷（單位售價－單位固定成本）",
+        "固定成本 ÷ 單位售價",
+        "固定成本 ÷ 單位變動成本"
+      ],
+      "answer": 0,
+      "explanation": "單位邊際貢獻＝單位售價－單位變動成本。損益兩平銷量＝固定成本 ÷ 單位邊際貢獻。"
+    },
+    {
+      "id": "M27",
+      "subject": "marketing",
+      "reference": "107 年第 4 題",
+      "topic": "吸脂定價",
+      "prompt": "吸脂定價要背的做法是哪一項？",
+      "choices": [
+        "新品先定高價，再逐步降價",
+        "新品先定低價以快速擴張市占",
+        "同款商品按顧客身分維持不同票價",
+        "以特定商品低價吸引顧客來店"
+      ],
+      "answer": 0,
+      "explanation": "吸脂定價先以高價服務願付高價的顧客，之後逐步降價擴大市場。"
+    },
+    {
+      "id": "M28",
+      "subject": "marketing",
+      "reference": "107 年第 4 題",
+      "topic": "滲透定價",
+      "prompt": "滲透定價要背的做法是哪一項？",
+      "choices": [
+        "新品先定較低價格，快速吸引顧客並擴大市占",
+        "新品先定高價，先向願付高價者銷售",
+        "把成本加上固定比例得出售價",
+        "以限時低價拉動單一檔期的連帶購買"
+      ],
+      "answer": 0,
+      "explanation": "滲透定價以新品初期較低價格快速打入市場。吸脂定價的初期價格較高。"
+    },
+    {
+      "id": "M29",
+      "subject": "marketing",
+      "reference": "110 年第 4 題",
+      "topic": "促銷性定價",
+      "prompt": "下列何者未列在筆記的八種促銷性定價方法中？",
+      "choices": [
+        "損益兩平定價",
+        "招徠定價",
+        "低利率融資",
+        "心理折扣"
+      ],
+      "answer": 0,
+      "explanation": "八種方法：招徠定價、特殊事件定價、特定顧客定價、現金回饋、低利率融資、延長付款期限、保固與服務合約、心理折扣。"
+    },
+    {
+      "id": "M30",
+      "subject": "marketing",
+      "reference": "110 年第 4 題",
+      "topic": "促銷性定價的缺點",
+      "prompt": "哪一組是持續採用促銷性定價的可能缺點？",
+      "choices": [
+        "壓縮毛利、拉低參考價格、養成等待折扣",
+        "提高參考價格、減少比價、提高原價接受度",
+        "擴大毛利、延後需求、維持價格穩定",
+        "增加付費意願、降低價格敏感度、延後購買決策"
+      ],
+      "answer": 0,
+      "explanation": "五項缺點：壓縮毛利、拉低參考價格、養成等待折扣、把未來需求提前、可能引發價格戰。"
+    },
+    {
+      "id": "M31",
+      "subject": "marketing",
+      "reference": "102 年第 4 題",
+      "topic": "店面零售",
+      "prompt": "比較便利商店與專賣店時，哪一組描述通常正確？",
+      "choices": [
+        "便利商店重取得便利，專賣店品類較窄但品項較深",
+        "便利商店專做單一品類，專賣店經營大量不相干品類",
+        "兩者都以批發給零售業者為主要目的",
+        "兩者都以相同商品廣度和同一服務方式經營"
+      ],
+      "answer": 0,
+      "explanation": "便利商店重地點、時間和購買便利，多供應日常商品。專賣店在較窄品類提供較深選擇和專業服務。"
+    },
+    {
+      "id": "M32",
+      "subject": "marketing",
+      "reference": "110 年第 1 題",
+      "topic": "無店面零售",
+      "prompt": "依必背筆記，無店面零售的四種型態是哪些？",
+      "choices": [
+        "自動販賣機、直銷、地攤、直效行銷",
+        "自動販賣機、直銷、便利商店、直效行銷",
+        "自動販賣機、專賣店、地攤、直效行銷",
+        "自動販賣機、直銷、地攤、百貨公司"
+      ],
+      "answer": 0,
+      "explanation": "自動販賣機、直銷、地攤、直效行銷。直效行銷可舉型錄訂購、電視購物或官網下單。"
+    },
+    {
+      "id": "M33",
+      "subject": "marketing",
+      "reference": "111 年第 3 題",
+      "topic": "通路長度",
+      "prompt": "「通路長度」主要看什麼？",
+      "choices": [
+        "製造商到最終消費者之間的中間商層級數",
+        "每個區域可鋪貨的門市或經銷商數",
+        "商品從出貨到交付所需的運送天數",
+        "單一中間商負責的商品種類數"
+      ],
+      "answer": 0,
+      "explanation": "零階直接銷售。一階經零售商。二階經批發商及零售商。三階再經代理商。廣度則看市場涵蓋範圍。"
+    },
+    {
+      "id": "M34",
+      "subject": "marketing",
+      "reference": "111 年第 3 題",
+      "topic": "通路廣度",
+      "prompt": "通路廣度的三種配銷策略是哪一組？",
+      "choices": [
+        "密集性、選擇性、獨占性配銷",
+        "密集性、選擇性、零階配銷",
+        "選擇性、獨占性、垂直配銷",
+        "密集性、獨占性、直接配銷"
+      ],
+      "answer": 0,
+      "explanation": "密集性：盡可能廣泛鋪貨。選擇性：挑合適的中間商。獨占性（獨家）：指定少數或單一經銷商。"
+    },
+    {
+      "id": "M35",
+      "subject": "marketing",
+      "reference": "114 年第 2 題",
+      "topic": "批發商功能",
+      "prompt": "下列何者未列在筆記的九項批發商功能中？",
+      "choices": [
+        "設定製造商的生產技術標準",
+        "批量拆零",
+        "承擔風險",
+        "提供市場資訊"
+      ],
+      "answer": 0,
+      "explanation": "九項功能：銷售與推廣、採購與商品組合、批量拆零、儲存、運輸配送、融資、承擔風險、提供市場資訊、提供管理服務與諮詢。"
+    },
+    {
+      "id": "M36",
+      "subject": "marketing",
+      "reference": "114 年第 3 題",
+      "topic": "通路衝突原因",
+      "prompt": "哪一組都是常見通路衝突的原因？",
+      "choices": [
+        "目標不一致、權責不清、銷售區域重疊",
+        "目標一致、權責明確、銷售區域區隔",
+        "訂有共同目標、促銷同步、資訊透明",
+        "利益一致、例行溝通、交易條件穩定"
+      ],
+      "answer": 0,
+      "explanation": "六項原因：目標不一致、角色與權責不清、區域或顧客重疊、利益分配不均、交易條件不同、認知差異與溝通不足。"
+    },
+    {
+      "id": "M37",
+      "subject": "marketing",
+      "reference": "108 年第 4 題",
+      "topic": "通路衝突類型",
+      "prompt": "常見的三類通路衝突為何？",
+      "choices": [
+        "垂直、水平、多通路衝突",
+        "垂直、水平、時間衝突",
+        "垂直、多通路、產品衝突",
+        "水平、多通路、品牌識別衝突"
+      ],
+      "answer": 0,
+      "explanation": "水平發生於同一層級。垂直發生於不同層級。多通路衝突常來自多個通路服務相同市場而互相競爭。"
+    },
+    {
+      "id": "M38",
+      "subject": "marketing",
+      "reference": "109 年第 3 題",
+      "topic": "通路衝突管理",
+      "prompt": "哪一組作法可用於管理通路衝突？",
+      "choices": [
+        "訂共同目標、釐清權責、建立協商機制",
+        "取消溝通、重疊服務區域、隱藏交易資訊",
+        "各自設目標、重疊客群、各自排促銷",
+        "先擴大通路層級、再取消分工與協商"
+      ],
+      "answer": 0,
+      "explanation": "通路衝突管理可從共同目標、權責分工、資訊共享、促銷協調及仲裁或協商機制著手。"
+    },
+    {
+      "id": "M39",
+      "subject": "marketing",
+      "reference": "103 年第 3 題",
+      "topic": "網路行銷與通路",
+      "prompt": "網路行銷對通路的常見影響是哪一項？",
+      "choices": [
+        "增加直達顧客的機會，也可能產生新型中間商",
+        "使所有實體中間商必然消失",
+        "只改變產品配方，不涉及銷售管道",
+        "增加通路層級是唯一影響"
+      ],
+      "answer": 0,
+      "explanation": "網路能增加直售與觸及機會，也可形成平台等新中間商，並改變虛實整合與通路衝突的管理。"
+    },
+    {
+      "id": "M40",
+      "subject": "marketing",
+      "reference": "111 年第 1 題",
+      "topic": "推廣組合",
+      "prompt": "依 111 年四類整理，推廣組合是哪四項？",
+      "choices": [
+        "廣告、人員銷售、銷售促銷、公共關係",
+        "廣告、人員銷售、銷售促銷、產品開發",
+        "廣告、人員銷售、市場區隔、公共關係",
+        "廣告、價格設計、銷售促銷、公共關係"
+      ],
+      "answer": 0,
+      "explanation": "廣告、人員銷售、銷售促銷、公共關係。若遇 105 年原題的五項版本，再加直效行銷。"
+    },
+    {
+      "id": "M41",
+      "subject": "marketing",
+      "reference": "108 年第 2 題",
+      "topic": "推式與拉式",
+      "prompt": "推式策略與拉式策略的主要對象依序為何？",
+      "choices": [
+        "通路成員、最終消費者",
+        "最終消費者、通路成員",
+        "供應商、通路成員",
+        "最終消費者、原料供應商"
+      ],
+      "answer": 0,
+      "explanation": "推式先推動通路成員進貨、展示與銷售。拉式向最終消費者創造需求，促使通路回頭進貨。"
+    },
+    {
+      "id": "M42",
+      "subject": "marketing",
+      "reference": "110 年第 2 題",
+      "topic": "促銷對象",
+      "prompt": "銷售促銷依對象區分，原題列哪三組？",
+      "choices": [
+        "消費者、經銷商、企業與銷售人員",
+        "消費者、經銷商、媒體與公關人員",
+        "消費者、供應商、企業與銷售人員",
+        "製造商、經銷商、企業與銷售人員"
+      ],
+      "answer": 0,
+      "explanation": "對消費者、對經銷商、對企業與銷售人員。促銷題先分類對象，再列工具。"
+    },
+    {
+      "id": "M43",
+      "subject": "marketing",
+      "reference": "110 年第 2 題",
+      "topic": "經銷商促銷",
+      "prompt": "哪一組都是對經銷商的促銷工具？",
+      "choices": [
+        "進貨折讓、廣告補助、陳列津貼",
+        "消費者折價券、會員點數、零售抽獎",
+        "顧客現金回饋、消費者試用品、會員贈品",
+        "消費者試用、消費者折價券、陳列津貼"
+      ],
+      "answer": 0,
+      "explanation": "經銷商工具可背進貨折讓、免費商品、廣告補助、陳列津貼。目的為爭取進貨與上架、醒目陳列、聯合促銷與推薦。"
+    },
+    {
+      "id": "M44",
+      "subject": "marketing",
+      "reference": "111 年第 4 題",
+      "topic": "有效推廣計畫",
+      "prompt": "依必背筆記，有效推廣計畫的四步驟依序為何？",
+      "choices": [
+        "界定對象 → 設定目標 → 編製預算 → 擬訂推廣組合",
+        "設定目標 → 擬訂推廣組合 → 界定對象 → 編製預算",
+        "編製預算 → 擬訂推廣組合 → 界定對象 → 設定目標",
+        "界定對象 → 擬訂推廣組合 → 編製預算 → 設定目標"
+      ],
+      "answer": 0,
+      "explanation": "界定目標對象 → 設定推廣目標 → 編製推廣預算 → 擬訂推廣組合。擬訂時看產品、市場、任務、成本與推拉策略等。"
+    },
+    {
+      "id": "M45",
+      "subject": "marketing",
+      "reference": "114 年第 4 題",
+      "topic": "行銷預算",
+      "prompt": "下列哪一組適合作為整體行銷預算的評估依據？",
+      "choices": [
+        "行銷目標、可用資金、所需觸及、媒體成本、預期成效",
+        "行銷目標、庫存數量、製造工時、產品重量、包裝顏色",
+        "推廣標語、廠址面積、組織層級、廣告版面、包材厚度",
+        "只看去年支出和競爭者支出，再平均分配給所有媒體"
+      ],
+      "answer": 0,
+      "explanation": "整體預算看目標、資金、客群與觸及、媒體工具成本和預期成效。廣告預算另留意市占、競爭、頻率、替代性與生命週期。"
+    },
+    {
+      "id": "M46",
+      "subject": "marketing",
+      "reference": "108 年第 1 題",
+      "topic": "組織購買類型",
+      "prompt": "組織市場的三種常見購買類型是哪一組？",
+      "choices": [
+        "直接重購、修正重購、新購",
+        "直接重購、例行決策、廣泛決策",
+        "修正重購、習慣購買、選購",
+        "新購、集中購買、獨家配銷"
+      ],
+      "answer": 0,
+      "explanation": "直接重購沿用既定條件。修正重購調整規格、價格或供應商等。新購需要評估首次採購。"
+    },
+    {
+      "id": "M47",
+      "subject": "marketing",
+      "reference": "112 年第 3 題",
+      "topic": "購買決策類型",
+      "prompt": "依資訊搜尋與比較的程度，消費者購買決策分哪三類？",
+      "choices": [
+        "例行、有限、廣泛決策",
+        "例行、有限、分期決策",
+        "有限、廣泛、排他決策",
+        "例行、機動、廣泛決策"
+      ],
+      "answer": 0,
+      "explanation": "例行：熟悉、搜尋少。有限：部分搜尋與比較。廣泛：重要或高風險，充分搜尋與比較。112 年六步版本把制定決策和實際購買分成兩步。"
+    },
+    {
+      "id": "M48",
+      "subject": "marketing",
+      "reference": "113 年第 4 題",
+      "topic": "購買決策五階段",
+      "prompt": "113 年指定的購買決策五階段依序為何？",
+      "choices": [
+        "需求確認 → 資訊搜尋 → 方案評估 → 購買決策 → 購後行為",
+        "需求確認 → 方案評估 → 資訊搜尋 → 購買決策 → 購後行為",
+        "資訊搜尋 → 需求確認 → 方案評估 → 購後行為 → 購買決策",
+        "需求確認 → 資訊搜尋 → 購買決策 → 方案評估 → 購後行為"
+      ],
+      "answer": 0,
+      "explanation": "需求確認、資訊搜尋、方案評估、購買決策、購後行為。112 年筆記的六步版本另把實際購買拆出。"
+    },
+    {
+      "id": "M49",
+      "subject": "marketing",
+      "reference": "114 年第 1 題",
+      "topic": "消費者資訊來源",
+      "prompt": "購前資訊的四大來源是哪四類？",
+      "choices": [
+        "個人、商業、公共、經驗",
+        "個人、商業、公共、心理",
+        "地理、商業、公共、經驗",
+        "個人、人口統計、公共、經驗"
+      ],
+      "answer": 0,
+      "explanation": "個人如親友，商業如廣告、官網或銷售員，公共如媒體或獨立評鑑，經驗如親自接觸及試用。"
+    },
+    {
+      "id": "M50",
+      "subject": "marketing",
+      "reference": "113 年第 1 題",
+      "topic": "馬斯洛需求層級",
+      "prompt": "馬斯洛常見五層需求由低到高的順序為何？",
+      "choices": [
+        "生理 → 安全 → 愛與歸屬 → 尊重 → 自我實現",
+        "安全 → 生理 → 愛與歸屬 → 尊重 → 自我實現",
+        "生理 → 安全 → 尊重 → 愛與歸屬 → 自我實現",
+        "生理 → 安全 → 愛與歸屬 → 權力 → 自我實現"
+      ],
+      "answer": 0,
+      "explanation": "生理、安全、愛與歸屬（社會需求）、尊重、自我實現。常見干擾項權力需求未單列為一層。"
+    }
+  ],
+  "behavior": [
+    {
+      "id": "C01",
+      "subject": "behavior",
+      "reference": "107 年第 3 題",
+      "topic": "態度三成分",
+      "prompt": "消費者態度的三成分是哪一組？",
+      "choices": [
+        "認知、情感、行為意向",
+        "認知、情感、知覺風險",
+        "認知、動機、行為意向",
+        "學習、情感、行為意向"
+      ],
+      "answer": 0,
+      "explanation": "認知是信念或看法，情感是喜好或感受，行為意向是採取購買等行動的傾向。"
+    },
+    {
+      "id": "C02",
+      "subject": "behavior",
+      "reference": "102 年第 1 題",
+      "topic": "費雪賓模式",
+      "prompt": "基本費雪賓模式如何由屬性算出整體態度？",
+      "choices": [
+        "逐項將屬性信念乘以屬性評價，再加總",
+        "逐項將屬性信念加上屬性評價，再相乘",
+        "將屬性評價全部加總，不考慮屬性信念",
+        "將屬性信念全部平均，不考慮屬性評價"
+      ],
+      "answer": 0,
+      "explanation": "整體態度＝各屬性的「信念強度 × 屬性評價」加總。"
+    },
+    {
+      "id": "C03",
+      "subject": "behavior",
+      "reference": "102 年第 2 題",
+      "topic": "知覺門檻",
+      "prompt": "「能察覺刺激的最低強度」與「能察覺兩個刺激的最小差距」依序是？",
+      "choices": [
+        "絕對閾限、差異閾限",
+        "差異閾限、絕對閾限",
+        "絕對閾限、參考價格",
+        "差異閾限、選擇性注意"
+      ],
+      "answer": 0,
+      "explanation": "絕對閾限問是否感覺得到。差異閾限問兩者差多少才感覺得出來。"
+    },
+    {
+      "id": "C04",
+      "subject": "behavior",
+      "reference": "102 年第 2 題",
+      "topic": "韋伯定律",
+      "prompt": "韋伯定律說明差異閾限與原刺激強度的哪一種關係？",
+      "choices": [
+        "大致維持固定比例",
+        "差異閾限固定為同一絕對數值",
+        "原刺激愈強，差異閾限一定愈小",
+        "兩者之間沒有可預期的關係"
+      ],
+      "answer": 0,
+      "explanation": "差異閾限 ÷ 原刺激強度約為常數。原刺激愈強，通常需要較大的絕對變化才察覺。"
+    },
+    {
+      "id": "C05",
+      "subject": "behavior",
+      "reference": "111 年第 3 題",
+      "topic": "選擇性注意",
+      "prompt": "什麼是選擇性注意？",
+      "choices": [
+        "在眾多刺激中只把有限注意力分配給一部分",
+        "將訊息解讀為符合原有看法",
+        "只記得支持自己立場的資訊",
+        "以一項特徵推論所有其他特徵"
+      ],
+      "answer": 0,
+      "explanation": "選擇性注意發生在選擇要注意的刺激。選擇性扭曲在解讀，選擇性保留在記憶。"
+    },
+    {
+      "id": "C06",
+      "subject": "behavior",
+      "reference": "111 年第 3 題",
+      "topic": "行銷刺激特性",
+      "prompt": "依必背筆記，哪一組都屬於提高注意力的刺激特性？",
+      "choices": [
+        "尺寸大、對比明顯、具有動態",
+        "目標市場大、人口結構清楚、顧客忠誠",
+        "價格較低、態度一致、顧客涉入較高",
+        "曝光短、與背景相同、放在不醒目的位置"
+      ],
+      "answer": 0,
+      "explanation": "常背六項：尺寸大、刺激強度高、對比明顯、具有動態、位置醒目、新奇或出乎預期。111 年原題至少列五項。"
+    },
+    {
+      "id": "C07",
+      "subject": "behavior",
+      "reference": "102 年第 2 題",
+      "topic": "知覺偏誤",
+      "prompt": "「用一項顯眼特徵推論其他特徵」稱為什麼？",
+      "choices": [
+        "月暈效果",
+        "第一印象",
+        "選擇性記憶",
+        "差異閾限"
+      ],
+      "answer": 0,
+      "explanation": "月暈效果是單一顯眼特徵影響整體或其他屬性評價。刻板印象則常把對群體的簡化看法套用到個人。"
+    },
+    {
+      "id": "C08",
+      "subject": "behavior",
+      "reference": "103 年第 1 題",
+      "topic": "自我形象",
+      "prompt": "獨立式與互依式自我形象的重點依序為何？",
+      "choices": [
+        "個人自主與獨特、關係與相互連結",
+        "關係與相互連結、個人自主與獨特",
+        "正向增強、負向增強",
+        "主觀知覺、客觀資料"
+      ],
+      "answer": 0,
+      "explanation": "獨立式強調個人獨特與自主目標。互依式強調關係、角色與群體連結。訊息框架可依受眾重視的價值調整。"
+    },
+    {
+      "id": "C09",
+      "subject": "behavior",
+      "reference": "112 年第 1 題",
+      "topic": "消費者涉入",
+      "prompt": "影響涉入程度的三類因素是哪一組？",
+      "choices": [
+        "個人、產品、情境",
+        "個人、公共、商業",
+        "產品、價格、通路",
+        "情境、時間、媒體"
+      ],
+      "answer": 0,
+      "explanation": "個人因素如需求與經驗。產品因素如價格、風險或功能差異。情境因素如購買目的、場合和當下重要性。"
+    },
+    {
+      "id": "C10",
+      "subject": "behavior",
+      "reference": "111 年第 2 題",
+      "topic": "品牌忠誠三類",
+      "prompt": "依筆記，111 年考的三種品牌忠誠為何？",
+      "choices": [
+        "渴望性忠誠、惰性忠誠、高度忠誠",
+        "渴望性忠誠、惰性忠誠、規範性忠誠",
+        "態度忠誠、情境忠誠、功能忠誠",
+        "渴望性忠誠、高度忠誠、社會忠誠"
+      ],
+      "answer": 0,
+      "explanation": "渴望性：高偏好、低重購。惰性：低偏好、高重購。高度：高偏好、高重購。"
+    },
+    {
+      "id": "C11",
+      "subject": "behavior",
+      "reference": "111 年第 2 題",
+      "topic": "忠誠類型配對",
+      "prompt": "「高偏好、低重購」是哪一種品牌忠誠？",
+      "choices": [
+        "渴望性忠誠",
+        "惰性忠誠",
+        "高度忠誠",
+        "低偏好且低重購"
+      ],
+      "answer": 0,
+      "explanation": "渴望性忠誠是想買但重購少。惰性忠誠是常買但偏好低。高度忠誠是既偏好又重購。"
+    },
+    {
+      "id": "C12",
+      "subject": "behavior",
+      "reference": "102 年第 4 題",
+      "topic": "溝通模式",
+      "prompt": "溝通模式中的「噪音」指什麼？",
+      "choices": [
+        "干擾訊息傳遞或解讀的因素",
+        "接收者回傳給發訊者的反應",
+        "發訊者把想法轉換成符號的過程",
+        "接收者理解符號意義的過程"
+      ],
+      "answer": 0,
+      "explanation": "溝通要素可背來源、編碼、訊息與媒介、接收者與解碼、回饋、噪音。噪音是干擾，回饋是接收者的反應。"
+    },
+    {
+      "id": "C13",
+      "subject": "behavior",
+      "reference": "111 年第 1 題",
+      "topic": "綠色消費者",
+      "prompt": "哪一組最符合必背筆記的綠色消費者特點？",
+      "choices": [
+        "重視環境影響、查閱標示、實踐減量",
+        "只看最低價、忽略標示、偏好多層包裝",
+        "主動增加一次性用品、忽略資源消耗",
+        "只看品牌人氣、拒絕比較環境資訊"
+      ],
+      "answer": 0,
+      "explanation": "五項特點：重視環境影響、查閱標示及資訊、實踐減量、可能願付綠色溢價、可能忠於認同的環保品牌。"
+    },
+    {
+      "id": "C14",
+      "subject": "behavior",
+      "reference": "103 年第 1 題",
+      "topic": "訊息框架效果",
+      "prompt": "訊息框架效果的重點是哪一項？",
+      "choices": [
+        "相同資訊換一種表達方式，可能改變受眾判斷",
+        "重複訊息使受眾熟悉品牌名稱",
+        "促銷結束後取消原本的價格折扣",
+        "把不同屬性的滿意程度加權計算"
+      ],
+      "answer": 0,
+      "explanation": "資訊可用收益或損失等不同角度表達。即使客觀資訊相同，受眾感受及判斷仍可能改變。"
+    },
+    {
+      "id": "C15",
+      "subject": "behavior",
+      "reference": "103 年第 2 題",
+      "topic": "獨特性需求",
+      "prompt": "消費者的「獨特性需求」主要是什麼？",
+      "choices": [
+        "透過消費表達與他人不同的自我形象",
+        "透過消費完全遵守團體規範",
+        "透過消費消除財務風險",
+        "透過固定購買頻率避免重新選擇"
+      ],
+      "answer": 0,
+      "explanation": "獨特性需求強調想與他人區分。限量、少見的設計或客製選擇可成為訴求。"
+    },
+    {
+      "id": "C16",
+      "subject": "behavior",
+      "reference": "108 年第 2 題",
+      "topic": "消費者創新性",
+      "prompt": "消費者創新性強調什麼？",
+      "choices": [
+        "樂於接觸新資訊、新產品與新體驗",
+        "固定購買既有品牌，避開陌生選項",
+        "把先前經驗套用到所有陌生商品",
+        "主要看群體是否要求統一用品"
+      ],
+      "answer": 0,
+      "explanation": "消費者創新性是對新品與新點子的開放程度，以及較願意早期嘗試的傾向。"
+    },
+    {
+      "id": "C17",
+      "subject": "behavior",
+      "reference": "113 年第 1 題",
+      "topic": "知覺風險類型",
+      "prompt": "哪一組完整列出必背筆記整理的六種知覺風險？",
+      "choices": [
+        "財務、功能、身體、心理、社會、時間",
+        "財務、功能、身體、心理、社會、地理",
+        "財務、功能、身體、心理、品牌、時間",
+        "財務、功能、道德、心理、社會、時間"
+      ],
+      "answer": 0,
+      "explanation": "六種：財務、功能或績效、身體、心理、社會、時間。原題要求列五種，筆記多背時間風險備用。"
+    },
+    {
+      "id": "C18",
+      "subject": "behavior",
+      "reference": "103 年第 3 題",
+      "topic": "降低知覺風險",
+      "prompt": "哪一組是降低知覺風險的常見方式？",
+      "choices": [
+        "蒐集可信資訊、試用、選有保固或退換貨的產品",
+        "省略資訊蒐集、只按排列順序挑選",
+        "提高搜尋成本、取消保固、減少比較依據",
+        "只強調商品新奇、同時隱藏售後條件"
+      ],
+      "answer": 0,
+      "explanation": "可用親友經驗、測試評價、信任品牌或通路、試用、保固及退款機制降低不確定性與可能損失。"
+    },
+    {
+      "id": "C19",
+      "subject": "behavior",
+      "reference": "113 年第 4 題",
+      "topic": "意見領袖",
+      "prompt": "意見領袖影響他人購買決策的常見依據是什麼？",
+      "choices": [
+        "專業、經驗與可信度",
+        "固定購買頻率、低涉入與低搜尋",
+        "高折扣率、長通路與高市占",
+        "知覺閾限、固定比率與懲罰"
+      ],
+      "answer": 0,
+      "explanation": "意見領袖藉專業、經驗及可信度，透過推薦、評測、示範降低他人的決策不確定性。"
+    },
+    {
+      "id": "C20",
+      "subject": "behavior",
+      "reference": "107 年第 1 題",
+      "topic": "市場行家與口碑",
+      "prompt": "「熟悉多種商品的價格、商店及購買資訊，也主動分享」主要指哪個角色？",
+      "choices": [
+        "市場行家",
+        "零售商",
+        "決策者",
+        "使用者"
+      ],
+      "answer": 0,
+      "explanation": "市場行家熟悉跨品類市場資訊。意見領袖往往在特定領域有影響力。口碑是人與人交換商品、品牌或服務的經驗和資訊。"
+    },
+    {
+      "id": "C21",
+      "subject": "behavior",
+      "reference": "107 年第 1 題",
+      "topic": "參考團體三種影響",
+      "prompt": "參考團體對消費者的三種影響是哪一組？",
+      "choices": [
+        "資訊型、規範型、價值表現型",
+        "資訊型、規範型、條件增強型",
+        "資訊型、心理型、價值表現型",
+        "規範型、情境型、品牌忠誠型"
+      ],
+      "answer": 0,
+      "explanation": "資訊型採用團體經驗。規範型追求認同或避免排斥。價值表現型用消費表達認同或理想形象。"
+    },
+    {
+      "id": "C22",
+      "subject": "behavior",
+      "reference": "112 年第 3 題",
+      "topic": "參考群體影響力",
+      "prompt": "影響參考群體作用強弱，可從哪三方面整理？",
+      "choices": [
+        "產品、群體、個人",
+        "價格、通路、推廣",
+        "公共來源、商業來源、個人來源",
+        "滿意、失調、抱怨"
+      ],
+      "answer": 0,
+      "explanation": "產品看公開使用與是否必需。群體看專業、聲望、可信度。個人看認同、從眾、經驗與決策信心。"
+    },
+    {
+      "id": "C23",
+      "subject": "behavior",
+      "reference": "112 年第 4 題",
+      "topic": "期望失驗配對",
+      "prompt": "知覺表現高於、等於、低於期望，依序對應什麼？",
+      "choices": [
+        "正向失驗、確認、負向失驗",
+        "確認、正向失驗、負向失驗",
+        "負向失驗、確認、正向失驗",
+        "正向失驗、負向失驗、確認"
+      ],
+      "answer": 0,
+      "explanation": "表現高於期望是正向失驗，符合期望是確認，低於期望是負向失驗。"
+    },
+    {
+      "id": "C24",
+      "subject": "behavior",
+      "reference": "113 年第 2 題",
+      "topic": "提升顧客滿意",
+      "prompt": "依期望失驗模式，提升滿意度可背哪三類策略？",
+      "choices": [
+        "設定合理期望、提升實際表現、強化售後與服務補救",
+        "提高期望但保持原表現、弱化資訊、縮減售後",
+        "用促銷取代產品改善、承諾超過交付能力、延後處理抱怨",
+        "降低產品品質、放大廣告主張、減少服務接觸"
+      ],
+      "answer": 0,
+      "explanation": "管理期望、提升實際表現、提供售後支援與服務補救。三點可連回「表現與期望相比」。"
+    },
+    {
+      "id": "C25",
+      "subject": "behavior",
+      "reference": "110 年第 3 題",
+      "topic": "購後認知失調",
+      "prompt": "何謂購後認知失調？",
+      "choices": [
+        "買後對原選擇產生矛盾、懷疑與不安",
+        "買後表現一定高於原先期望",
+        "買前只蒐集同一品牌資訊",
+        "買後每次都按固定次數重複購買"
+      ],
+      "answer": 0,
+      "explanation": "購後認知失調是對原選擇感到矛盾和不安。表現不如預期或想到被放棄選項的優點，都可能引發失調。"
+    },
+    {
+      "id": "C26",
+      "subject": "behavior",
+      "reference": "110 年第 3 題",
+      "topic": "購後失調的因應",
+      "prompt": "哪一組是消費者減輕購後認知失調的常見方法？",
+      "choices": [
+        "找支持資訊、重新評估、降低衝突因素的重要性",
+        "強調原選擇的缺點、提高衝突的重要性、增加猶豫",
+        "提高原有期望、排除保固、降低使用效益",
+        "增加選項數、取消比較條件、忽略可補救措施"
+      ],
+      "answer": 0,
+      "explanation": "可尋找支持原選擇的資訊、重新評估已選與未選方案、降低衝突因素的重要性，或退換貨改變原決定。"
+    },
+    {
+      "id": "C27",
+      "subject": "behavior",
+      "reference": "108 年第 3 題",
+      "topic": "推敲可能性模式路徑",
+      "prompt": "ELM 說服的兩條路徑是什麼？",
+      "choices": [
+        "中央路徑、周邊路徑",
+        "中央路徑、補償路徑",
+        "直接路徑、間接路徑",
+        "正向路徑、負向路徑"
+      ],
+      "answer": 0,
+      "explanation": "中央路徑重視論點品質與內容。周邊路徑較依靠代言人吸引力等線索。"
+    },
+    {
+      "id": "C28",
+      "subject": "behavior",
+      "reference": "104 年第 3 題",
+      "topic": "中央路徑的條件",
+      "prompt": "較可能採中央路徑處理訊息的條件是什麼？",
+      "choices": [
+        "有動機且有能力仔細思考論點",
+        "有高度動機但完全無法取得必要資訊",
+        "缺乏處理動機且只依賴代言人",
+        "只在意訊息的音樂與背景顏色"
+      ],
+      "answer": 0,
+      "explanation": "中央路徑較常出現在既願意也能仔細處理訊息時。處理程度較低時常依賴周邊線索。"
+    },
+    {
+      "id": "C29",
+      "subject": "behavior",
+      "reference": "105 年第 1 題",
+      "topic": "埋伏行銷",
+      "prompt": "埋伏行銷的定義重點是哪一項？",
+      "choices": [
+        "非官方贊助商透過宣傳建立與活動的聯想",
+        "官方贊助商依契約使用活動標誌",
+        "零售商在櫃檯提供結帳折扣",
+        "廠商以代工方式生產通路自有品牌"
+      ],
+      "answer": 0,
+      "explanation": "埋伏行銷的核心是未取得官方贊助身分，仍讓受眾將品牌與活動聯想在一起。"
+    },
+    {
+      "id": "C30",
+      "subject": "behavior",
+      "reference": "105 年第 2 題",
+      "topic": "行為區隔",
+      "prompt": "依必背考點，「購買或使用的時機」與「購買或使用的頻率」依序屬於哪兩種行為區隔？",
+      "choices": [
+        "使用時機、使用率",
+        "使用率、使用時機",
+        "使用時機、人口統計",
+        "生活型態、使用率"
+      ],
+      "answer": 0,
+      "explanation": "使用時機看何時、何種場合使用。使用率看使用頻率或程度。兩者都屬於行為區隔。"
+    },
+    {
+      "id": "C31",
+      "subject": "behavior",
+      "reference": "105 年第 2 題",
+      "topic": "行為性瞄準",
+      "prompt": "行為性瞄準主要利用哪些資訊？",
+      "choices": [
+        "瀏覽、點擊、搜尋或加入購物車等行為紀錄",
+        "公司所在產業、組織層級與營收",
+        "商品生產日期、製程和批號",
+        "廣告總預算及當季媒體報價"
+      ],
+      "answer": 0,
+      "explanation": "行為性瞄準依個人的實際互動紀錄選擇廣告或訊息，例如瀏覽及搜尋內容、點擊和購物行為。"
+    },
+    {
+      "id": "C32",
+      "subject": "behavior",
+      "reference": "105 年第 3 題",
+      "topic": "窄播",
+      "prompt": "窄播與大眾傳播相比，主要特點是什麼？",
+      "choices": [
+        "把訊息集中傳播給特定興趣或需求的受眾",
+        "向範圍最廣的一般受眾傳播同一則訊息",
+        "只傳給公司供應商與經銷商",
+        "以回購頻率判斷品牌忠誠"
+      ],
+      "answer": 0,
+      "explanation": "窄播著重受眾特定、內容相關。大眾傳播偏重廣泛觸及。"
+    },
+    {
+      "id": "C33",
+      "subject": "behavior",
+      "reference": "105 年第 4 題",
+      "topic": "置入行銷",
+      "prompt": "「把品牌或商品融入節目或影視內容」是哪一種手法？",
+      "choices": [
+        "置入行銷",
+        "埋伏行銷",
+        "直效行銷",
+        "人員銷售"
+      ],
+      "answer": 0,
+      "explanation": "置入行銷可從視覺呈現、對白提及、融入情節三個方向整理。"
+    },
+    {
+      "id": "C34",
+      "subject": "behavior",
+      "reference": "107 年第 4 題",
+      "topic": "互補性決策規則",
+      "prompt": "何謂互補性決策規則？",
+      "choices": [
+        "允許某項屬性的優點抵銷另一項屬性的缺點",
+        "任一屬性未過門檻即淘汰",
+        "只比較最重要屬性，平手再比下一屬性",
+        "按屬性順序逐一設門檻淘汰方案"
+      ],
+      "answer": 0,
+      "explanation": "互補性也常稱補償性，代表做法是加權加總。非互補性以個別重要屬性或門檻篩選，優點通常不抵銷被淘汰的缺點。"
+    },
+    {
+      "id": "C35",
+      "subject": "behavior",
+      "reference": "107 年第 4 題",
+      "topic": "字典式決策規則",
+      "prompt": "字典式（編撰式）決策規則的要點為何？",
+      "choices": [
+        "先比最重要屬性，平手再比次重要屬性",
+        "所有屬性一開始就取加權總分",
+        "同時要求每項屬性達到各自最低門檻",
+        "每比一項就先以最低門檻淘汰一批選項"
+      ],
+      "answer": 0,
+      "explanation": "把屬性按重要性排序。只在最重要屬性無法分勝負時，依序比較次重要屬性。"
+    },
+    {
+      "id": "C36",
+      "subject": "behavior",
+      "reference": "107 年第 4 題",
+      "topic": "刪除式決策規則",
+      "prompt": "依屬性重要性逐一設定門檻，每一步淘汰未達標的方案，稱為什麼？",
+      "choices": [
+        "刪除式規則",
+        "字典式規則",
+        "加權加總規則",
+        "產品生命週期規則"
+      ],
+      "answer": 0,
+      "explanation": "刪除式以屬性重要性排序並逐項按門檻淘汰。字典式比較最重要屬性的最佳表現，平手才比下一項。"
+    },
+    {
+      "id": "C37",
+      "subject": "behavior",
+      "reference": "108 年第 4 題",
+      "topic": "歸因理論",
+      "prompt": "內在歸因與外在歸因的原因依序歸在哪裡？",
+      "choices": [
+        "行動者自身特質或努力、外部情境",
+        "外部情境、行動者自身特質或努力",
+        "事前期望、知覺表現",
+        "情感評價、行為意向"
+      ],
+      "answer": 0,
+      "explanation": "內在歸因把原因歸到當事者的能力、努力或特質。外在歸因把原因歸到外部情境。"
+    },
+    {
+      "id": "C38",
+      "subject": "behavior",
+      "reference": "110 年第 2 題",
+      "topic": "正向增強",
+      "prompt": "正向增強的定義是什麼？",
+      "choices": [
+        "行為後加入愉快刺激，使該行為增加",
+        "行為後移除不愉快刺激，使該行為增加",
+        "行為後加入不愉快刺激，使該行為減少",
+        "行為後移除愉快刺激，使該行為減少"
+      ],
+      "answer": 0,
+      "explanation": "正向指加入刺激，增強指行為更常發生。消費送點數以增加回購是必背筆記的例子。"
+    },
+    {
+      "id": "C39",
+      "subject": "behavior",
+      "reference": "110 年第 2 題",
+      "topic": "負向增強",
+      "prompt": "負向增強的定義是什麼？",
+      "choices": [
+        "行為後移除不愉快刺激，使該行為增加",
+        "行為後加入不愉快刺激，使該行為減少",
+        "行為後移除愉快刺激，使該行為減少",
+        "行為後加入愉快刺激，使該行為增加"
+      ],
+      "answer": 0,
+      "explanation": "負向指移除刺激，增強仍代表行為增加。付費後移除影音廣告是筆記中的例子。"
+    },
+    {
+      "id": "C40",
+      "subject": "behavior",
+      "reference": "109 年第 1 題",
+      "topic": "增強時程",
+      "prompt": "哪一組是常見的增強時程？",
+      "choices": [
+        "連續、固定比率、變動比率、固定時距、變動時距",
+        "正向、負向、正向懲罰、負向懲罰、消弱",
+        "連續、固定比率、變動比率、定量區隔、定價區隔",
+        "注意、保持、再生、動機、態度"
+      ],
+      "answer": 0,
+      "explanation": "連續＝每次都增強。比率看反應次數，時距看經過時間，其門檻各可分固定或變動。"
+    },
+    {
+      "id": "C41",
+      "subject": "behavior",
+      "reference": "110 年第 1 題",
+      "topic": "三種心理需求",
+      "prompt": "110 年原題指定的三種心理需求是哪一組？",
+      "choices": [
+        "成就、依附、秩序",
+        "成就、依附、權力",
+        "依附、秩序、生理",
+        "成就、權力、自我實現"
+      ],
+      "answer": 0,
+      "explanation": "成就追求表現及達成挑戰。依附追求關係與歸屬。秩序追求規律與條理。109 年第4題的組合是權力、歸屬、成就。"
+    },
+    {
+      "id": "C42",
+      "subject": "behavior",
+      "reference": "110 年第 4 題",
+      "topic": "購前資訊搜尋因素",
+      "prompt": "哪一組是促使消費者增加購前搜尋的產品因素？",
+      "choices": [
+        "單價高、替代品牌多、功能差異大",
+        "單價低、品牌熟悉、功能高度相同",
+        "購買非常頻繁、價格固定、功能差異小",
+        "每次買少量、款式很少變動、替代品牌少"
+      ],
+      "answer": 0,
+      "explanation": "七項：購買間隔長、款式更新快、價格變動頻繁、一次買得多、單價高、替代品牌多、功能差異大。"
+    },
+    {
+      "id": "C43",
+      "subject": "behavior",
+      "reference": "111 年第 4 題",
+      "topic": "觀察學習的條件",
+      "prompt": "觀察學習的四項條件依序為何？",
+      "choices": [
+        "注意 → 保持 → 再生 → 動機",
+        "注意 → 再生 → 保持 → 動機",
+        "保持 → 注意 → 動機 → 再生",
+        "注意 → 保持 → 增強 → 滿意"
+      ],
+      "answer": 0,
+      "explanation": "注意到示範、保持於記憶、能實際再生或模仿，最後具備執行動機。"
+    },
+    {
+      "id": "C44",
+      "subject": "behavior",
+      "reference": "112 年第 2 題",
+      "topic": "消費者內在力量",
+      "prompt": "依必背筆記，五個內在心理力量是哪一組？",
+      "choices": [
+        "動機、知覺、學習與記憶、態度、人格與自我概念",
+        "動機、知覺、參考團體、態度、人格與自我概念",
+        "動機、媒體、學習與記憶、態度、人格與自我概念",
+        "動機、知覺、學習與記憶、家庭、人口結構"
+      ],
+      "answer": 0,
+      "explanation": "動機驅動行為，知覺選擇與解讀資訊，學習與記憶保存經驗，態度形成評價，人格與自我概念影響選擇。"
+    },
+    {
+      "id": "C45",
+      "subject": "behavior",
+      "reference": "113 年第 3 題",
+      "topic": "擁擠類型",
+      "prompt": "消費情境下常區分的兩種擁擠是什麼？",
+      "choices": [
+        "人群擁擠、空間擁擠",
+        "人群擁擠、品牌擁擠",
+        "空間擁擠、價格擁擠",
+        "人群擁擠、通路擁擠"
+      ],
+      "answer": 0,
+      "explanation": "人群擁擠和在場人數及密度有關。空間擁擠和佈局、活動空間受限有關。"
+    },
+    {
+      "id": "C46",
+      "subject": "behavior",
+      "reference": "113 年第 3 題",
+      "topic": "擁擠影響與處置",
+      "prompt": "哪一組是擁擠可能造成的負面影響與合適對策？",
+      "choices": [
+        "控制感下降、縮短停留，可改善動線或分流",
+        "控制感下降、縮短停留，應縮小走道並集中人潮",
+        "控制感增加、停留必然延長，應取消等候資訊",
+        "停留縮短、滿意度必然上升，應減少結帳人力"
+      ],
+      "answer": 0,
+      "explanation": "擁擠可能提高壓力、降低控制感與滿意度。對策可背改善動線、增加結帳點、分時分流與提供等候資訊。"
+    },
+    {
+      "id": "C47",
+      "subject": "behavior",
+      "reference": "114 年第 1 題",
+      "topic": "五種消費者角色",
+      "prompt": "購買決策中的五種角色是哪一組？",
+      "choices": [
+        "發起者、影響者、決定者、購買者、使用者",
+        "發起者、推廣者、決定者、購買者、使用者",
+        "發起者、影響者、定價者、批發商、使用者",
+        "發起者、影響者、決定者、零售商、評鑑者"
+      ],
+      "answer": 0,
+      "explanation": "發起者提出需求，影響者提供意見，決定者拍板，購買者執行交易，使用者實際使用。"
+    },
+    {
+      "id": "C48",
+      "subject": "behavior",
+      "reference": "114 年第 2 題",
+      "topic": "五種消費價值",
+      "prompt": "五種消費價值是哪一組？",
+      "choices": [
+        "功能、社會、情感、求知、條件",
+        "功能、社會、情感、價格、條件",
+        "功能、安全、情感、求知、條件",
+        "功能、社會、秩序、求知、條件"
+      ],
+      "answer": 0,
+      "explanation": "功能看性能與實用，社會看群體認同，情感看感受，求知看新奇或新知，條件看特定情境下的效用。"
+    },
+    {
+      "id": "C49",
+      "subject": "behavior",
+      "reference": "114 年第 3 題",
+      "topic": "動機衝突",
+      "prompt": "114 年必背答案整理的三種動機衝突是哪一組？",
+      "choices": [
+        "雙趨、雙避、趨避",
+        "雙趨、雙避、雙重趨避",
+        "雙趨、趨避、態度衝突",
+        "雙避、趨避、通路衝突"
+      ],
+      "answer": 0,
+      "explanation": "雙趨＝兩個都想要。雙避＝兩個都想避開。趨避＝同一選項既吸引又有顧慮。"
+    },
+    {
+      "id": "C50",
+      "subject": "behavior",
+      "reference": "114 年第 4 題",
+      "topic": "消費者反應層級",
+      "prompt": "依必背筆記的效果層級，六階段正確順序為何？",
+      "choices": [
+        "知曉 → 了解 → 喜愛 → 偏好 → 確信 → 購買",
+        "知曉 → 喜愛 → 了解 → 偏好 → 購買 → 確信",
+        "了解 → 知曉 → 偏好 → 喜愛 → 確信 → 購買",
+        "知曉 → 了解 → 偏好 → 確信 → 喜愛 → 購買"
+      ],
+      "answer": 0,
+      "explanation": "認知：知曉、了解。情感：喜愛、偏好、確信。行為：購買。推廣目標依序從建立認知到促成實際購買。"
+    }
+  ]
+}
+</script>
+<script>
+"use strict";
+const bank = JSON.parse(document.getElementById("question-bank").textContent);
+const labels = { marketing: "行銷管理", behavior: "消費者行為", mixed: "兩科混合" };
+const letters = ["A", "B", "C", "D"];
+const views = ["home", "quiz", "results"];
+const byId = id => document.getElementById(id);
+const studyKey = "ttl-quiz-recall-102-114-v1";
+const allQuestions = [...bank.marketing, ...bank.behavior];
+let progressAvailable = true;
+const study = loadStudy();
+let round;
+
+function loadStudy() {
+  const progress = Object.create(null);
+  try {
+    const saved = JSON.parse(localStorage.getItem(studyKey) || "{}") || {};
+    for (const question of allQuestions) {
+      const card = saved[question.id];
+      if (card && [0, 1, 2].includes(card.streak)) {
+        progress[question.id] = { streak: card.streak, pending: Boolean(card.pending) && card.streak < 2 };
+      }
+    }
+  } catch {
+    progressAvailable = false;
+  }
+  return progress;
+}
+
+function showStudyProgress() {
+  const tracked = Object.values(study);
+  const repeated = tracked.filter(card => card.streak === 2).length;
+  const pending = tracked.filter(card => card.pending).length;
+  byId("study-status").textContent = "已練 " + tracked.length + "／100 · 連對兩次 " + repeated + " · 待加強 " + pending;
+  byId("storage-note").hidden = progressAvailable;
+}
+
+function recordAnswer(question, choice) {
+  const previous = study[question.id];
+  const correct = choice === question.answer;
+  const streak = correct ? Math.min(2, (previous?.streak || 0) + 1) : 0;
+  study[question.id] = { streak, pending: !correct || (Boolean(previous?.pending) && streak < 2) };
+  try {
+    localStorage.setItem(studyKey, JSON.stringify(study));
+    progressAvailable = true;
+  } catch {
+    progressAvailable = false;
+  }
+  showStudyProgress();
+}
+
+function shuffled(list) {
+  const copy = [...list];
+  for (let index = copy.length - 1; index > 0; index--) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [copy[index], copy[swapIndex]] = [copy[swapIndex], copy[index]];
+  }
+  return copy;
+}
+
+function drawQuestions(mode) {
+  const drawFrom = (subject, count) => {
+    const pool = bank[subject];
+    const pending = shuffled(pool.filter(q => study[q.id]?.pending));
+    const unseen = shuffled(pool.filter(q => !study[q.id]));
+    const learning = shuffled(pool.filter(q => study[q.id]?.streak === 1 && !study[q.id].pending));
+    const repeated = shuffled(pool.filter(q => study[q.id]?.streak === 2));
+    const priorityCount = unseen.length ? Math.ceil(count * .6) : count;
+    const order = [...pending.slice(0, priorityCount), ...unseen, ...pending.slice(priorityCount), ...learning, ...repeated];
+    return shuffled(order.slice(0, count));
+  };
+  const questions = mode === "mixed"
+    ? shuffled([...drawFrom("marketing", 5), ...drawFrom("behavior", 5)])
+    : drawFrom(mode, 10);
+  return questions.map(question => ({
+    ...question,
+    choices: shuffled(question.choices.map((label, key) => ({ label, key })))
+  }));
+}
+
+function showView(view) {
+  for (const name of views) byId(name).hidden = name !== view;
+  if (view !== "quiz") window.scrollTo(0, 0);
+}
+
+function goHome() {
+  showStudyProgress();
+  showView("home");
+  byId("home-title").focus({ preventScroll: true });
+}
+
+function startRound(mode) {
+  round = { mode, index: 0, questions: drawQuestions(mode), answers: new Map() };
+  byId("round-mode").textContent = labels[mode];
+  showView("quiz");
+  byId("recall-mode").checked = false;
+  renderQuestion(true);
+}
+
+function updateProgress() {
+  const answered = round.answers.size;
+  byId("answered-count").textContent = "已答 " + answered + "／10";
+  byId("progress").value = answered;
+  for (const [index, button] of [...byId("jump").children].entries()) {
+    const done = round.answers.has(round.questions[index].id);
+    button.classList.toggle("answered", done);
+    button.setAttribute("aria-label", "第 " + (index + 1) + " 題，" + (done ? "已答" : "未答"));
+    if (index === round.index) button.setAttribute("aria-current", "step");
+    else button.removeAttribute("aria-current");
+  }
+}
+
+function moveTo(index) {
+  if (index < 0 || index >= round.questions.length) return;
+  round.index = index;
+  renderQuestion(true);
+}
+
+function renderQuestion(focusHeading) {
+  const question = round.questions[round.index];
+  byId("incomplete").hidden = true;
+  const selected = round.answers.get(question.id);
+  updateOptionVisibility(selected !== undefined);
+  renderFeedback(question, selected);
+  byId("position").textContent = labels[question.subject] + " · 第 " + (round.index + 1) + "／10 題";
+  byId("question").textContent = question.prompt;
+  byId("prev").disabled = round.index === 0;
+  byId("next").disabled = round.index === round.questions.length - 1;
+  const nav = round.questions.map((_, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = String(index + 1);
+    button.addEventListener("click", () => moveTo(index));
+    return button;
+  });
+  byId("jump").replaceChildren(...nav);
+  const choices = question.choices.map((option, index) => {
+    const row = document.createElement("div");
+    row.className = "choice";
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = "answer";
+    input.id = "choice-" + index;
+    input.value = String(option.key);
+    input.checked = selected === option.key;
+    input.disabled = selected !== undefined;
+    input.addEventListener("change", () => {
+      if (round.answers.has(question.id)) return;
+      round.answers.set(question.id, option.key);
+      recordAnswer(question, option.key);
+      byId("incomplete").hidden = true;
+      for (const choice of byId("choices").querySelectorAll("input")) choice.disabled = true;
+      renderFeedback(question, option.key);
+      updateProgress();
+      byId("next").disabled ? byId("submit").focus({ preventScroll: true }) : byId("next").focus({ preventScroll: true });
+    });
+    const label = document.createElement("label");
+    label.className = "option";
+    label.htmlFor = input.id;
+    const letter = document.createElement("span");
+    letter.className = "letter";
+    letter.textContent = letters[index];
+    letter.setAttribute("aria-hidden", "true");
+    const text = document.createElement("span");
+    text.textContent = option.label;
+    label.append(letter, text);
+    row.append(input, label);
+    return row;
+  });
+  byId("choices").replaceChildren(...choices);
+  updateProgress();
+  if (focusHeading) {
+    byId("question").focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+}
+
+function updateOptionVisibility(revealed) {
+  const hide = byId("recall-mode").checked && !revealed;
+  byId("options-field").hidden = hide;
+  byId("reveal").hidden = !hide;
+}
+
+function renderFeedback(question, selected) {
+  const panel = byId("feedback");
+  panel.hidden = selected === undefined;
+  if (selected === undefined) {
+    panel.replaceChildren();
+    return;
+  }
+  const correct = selected === question.answer;
+  panel.classList.toggle("missed", !correct);
+  const status = document.createElement("strong");
+  status.textContent = correct ? "答對 · 必背重點" : "待加強 · 必背重點";
+  const memo = document.createElement("p");
+  memo.textContent = question.explanation;
+  const source = document.createElement("p");
+  source.className = "answer-code";
+  source.textContent = question.reference + " · " + question.topic;
+  if (correct) {
+    panel.replaceChildren(status, memo, source);
+  } else {
+    const answer = document.createElement("p");
+    answer.className = "right-answer";
+    const rightIndex = question.choices.findIndex(choice => choice.key === question.answer);
+    answer.textContent = "正解　" + letters[rightIndex] + ". " + question.choices[rightIndex].label;
+    panel.replaceChildren(status, answer, memo, source);
+  }
+}
+
+function requestSubmit() {
+  const missing = round.questions.length - round.answers.size;
+  if (!missing) {
+    finishRound();
+    return;
+  }
+  byId("incomplete-text").textContent = "還有 " + missing + " 題未答，這些題目會保留原進度。";
+  byId("incomplete").hidden = false;
+  byId("back-to-question").focus();
+}
+
+function createReview(question, index) {
+  const selected = round.answers.get(question.id);
+  const answered = selected !== undefined;
+  const correct = selected === question.answer;
+  const entry = document.createElement("details");
+  entry.className = "review-item";
+  const summary = document.createElement("summary");
+  const tag = document.createElement("span");
+  tag.className = correct ? "tag ok" : (answered ? "tag wrong" : "tag");
+  tag.textContent = correct ? "正確" : (answered ? "答錯" : "未答");
+  const heading = document.createElement("span");
+  heading.textContent = (index + 1) + ". " + question.prompt;
+  summary.append(tag, heading);
+  const detail = document.createElement("div");
+  detail.className = "detail";
+  const topic = document.createElement("p");
+  topic.className = "muted";
+  topic.textContent = labels[question.subject] + " · " + question.reference + " · " + question.topic;
+  const choices = document.createElement("ol");
+  choices.className = "review-choices";
+  for (const option of question.choices) {
+    const item = document.createElement("li");
+    const isAnswer = option.key === question.answer;
+    const isSelected = option.key === selected;
+    item.textContent = option.label + (isAnswer ? "（正解）" : "") + (isSelected ? "（你的答案）" : "");
+    if (isAnswer) item.className = "right-answer";
+    else if (isSelected) item.className = "wrong-answer";
+    choices.append(item);
+  }
+  const explanation = document.createElement("p");
+  explanation.textContent = question.explanation;
+  detail.append(topic, choices, explanation);
+  entry.append(summary, detail);
+  return entry;
+}
+
+function finishRound() {
+  const correct = round.questions.filter(question => round.answers.get(question.id) === question.answer).length;
+  const unanswered = round.questions.length - round.answers.size;
+  const maximum = document.createElement("small");
+  maximum.textContent = "／10 題答對";
+  byId("score").replaceChildren(String(correct), maximum);
+  byId("score-note").textContent = labels[round.mode] + " · 答對 " + correct + " 題 · 答錯 " +
+    (round.answers.size - correct) + " 題 · 未答 " + unanswered + " 題";
+  byId("review-list").replaceChildren(...round.questions.map(createReview));
+  byId("toggle-reviews").textContent = "展開全部";
+  showView("results");
+  byId("results-title").focus({ preventScroll: true });
+}
+
+for (const button of document.querySelectorAll("[data-mode]")) {
+  button.addEventListener("click", () => startRound(button.dataset.mode));
+}
+showStudyProgress();
+byId("recall-mode").addEventListener("change", () => {
+  const current = round.questions[round.index];
+  updateOptionVisibility(round.answers.has(current.id));
+});
+byId("reveal").addEventListener("click", () => {
+  updateOptionVisibility(true);
+  byId("choice-0").focus({ preventScroll: true });
+});
+byId("prev").addEventListener("click", () => moveTo(round.index - 1));
+byId("next").addEventListener("click", () => moveTo(round.index + 1));
+byId("submit").addEventListener("click", requestSubmit);
+byId("confirm-submit").addEventListener("click", finishRound);
+byId("back-to-question").addEventListener("click", () => {
+  moveTo(round.questions.findIndex(question => !round.answers.has(question.id)));
+});
+byId("return-home").addEventListener("click", goHome);
+byId("results-home").addEventListener("click", goHome);
+byId("retry").addEventListener("click", () => startRound(round.mode));
+byId("toggle-reviews").addEventListener("click", () => {
+  const rows = [...byId("review-list").querySelectorAll("details")];
+  const expand = rows.some(row => !row.open);
+  for (const row of rows) row.open = expand;
+  byId("toggle-reviews").textContent = expand ? "收合全部" : "展開全部";
+});
+</script>
+</body>
+</html>
