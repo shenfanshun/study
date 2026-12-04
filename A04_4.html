@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="台酒行銷企劃 A04 綜合考題練習，含單選、填空及得分紀錄。">
+  <title>記憶卡自測｜台酒 A04</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+      color: #20283b;
+      background: #f4f6fa;
+      --panel: #fff;
+      --line: #d7deea;
+      --muted: #505d73;
+      --accent: #403497;
+      --focus: #6655d1;
+      --positive: #146147;
+      --negative: #973d35;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; font-size: 1rem; line-height: 1.65; }
+    button, input, select { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .wrap { width: min(880px, calc(100% - 40px)); margin-inline: auto; }
+    .masthead { background: #262440; color: #fff; border-bottom: 5px solid #bcb0ed; }
+    .masthead .wrap { padding: 22px 0 25px; }
+    .masthead p { margin: 0; color: #ded8f5; font-size: .9rem; font-weight: 700; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(1.85rem, 5vw, 2.6rem); line-height: 1.28; margin-top: 4px; letter-spacing: -.025em; }
+    h2 { font-size: 1.3rem; line-height: 1.42; }
+    main { padding-block: 24px 48px; }
+    .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 17px; padding: clamp(15px, 3.8vw, 24px); }
+    .muted { color: var(--muted); }
+    .heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; }
+    .settings label { display: block; font-weight: 750; margin-top: 17px; }
+    .setting-fields { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; }
+    select, .fill-answer { width: 100%; border: 1px solid #a7b2c7; border-radius: 9px; line-height: 1.45; min-height: 47px; padding: 9px 11px; background: #fff; }
+    select { margin-top: 6px; font-weight: 650; }
+    .counts { margin-top: 7px; font-size: .94rem; }
+    .actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-top: 16px; }
+    button { padding: 9px 15px; border: 1px solid #c5cddd; border-radius: 9px; background: #fff; cursor: pointer; font-weight: 700; min-height: 43px; }
+    button:hover { background: #f1eefb; }
+    button.primary { color: #fff; border-color: var(--accent); background: var(--accent); }
+    button.primary:hover { background: #342777; }
+    .reminder { margin-top: 12px; font-size: .9rem; }
+    .topline { margin-bottom: 14px; }
+    .topline p { font-size: .93rem; }
+    #questions { display: grid; gap: 11px; }
+    fieldset { margin: 0; min-width: 0; }
+    .question { padding-top: 8px; }
+    legend { padding: 0 7px; color: var(--accent); font-weight: 700; font-size: .9rem; max-width: 100%; }
+    .prompt { font-weight: 650; margin-bottom: 11px; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .card-name { font-weight: 750; margin-bottom: 8px; }
+    .card-text { white-space: pre-wrap; margin-top: 7px; color: var(--muted); }
+    .options { display: grid; gap: 7px; }
+    .option { display: flex; gap: 10px; align-items: center; padding: 8px 11px; cursor: pointer; border: 1px solid var(--line); border-radius: 8px; background: #fff; min-height: 42px; }
+    .option:hover, .option:has(input:checked) { border-color: #8072c5; background: #f3f0fc; }
+    .option input { margin: 0; accent-color: var(--accent); }
+    .option span { overflow-wrap: anywhere; }
+    .fill-fields { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+    .fill-answer { flex: 1 1 180px; max-width: 360px; }
+    .card-name sup { margin-left: .25em; color: var(--muted); font-size: .7em; }
+    .bottom-actions { margin-top: 17px; }
+    .error { color: var(--negative); font-size: .91rem; }
+    .history { margin-top: 16px; }
+    .records { width: 100%; overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: 7px 9px; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+    td:last-child { white-space: nowrap; font-weight: 750; }
+    .empty { margin-top: 8px; color: var(--muted); }
+    .score { display: flex; font-size: 1.03rem; align-items: baseline; gap: 8px 20px; flex-wrap: wrap; margin-top: 4px; }
+    .score strong { color: var(--accent); font-size: 2rem; font-variant-numeric: tabular-nums; }
+    .results { display: grid; gap: 10px; padding: 0; margin: 16px 0 0; list-style: none; }
+    .result-item { padding: 11px 14px; border: 1px solid var(--line); border-radius: 11px; }
+    .result-item p + p { margin-top: 4px; }
+    .result-meta { font-size: .88rem; font-weight: 700; }
+    .correct { color: var(--positive); }
+    .wrong { color: var(--negative); }
+    .answer-key { color: var(--positive); font-weight: 700; }
+    a.source { color: var(--accent); text-underline-offset: .18em; }
+    @media (max-width: 520px) {
+      .wrap { width: calc(100% - 24px); }
+      .masthead .wrap { padding: 16px 0 19px; }
+      main { padding-top: 15px; }
+      .setting-fields { grid-template-columns: 1fr; gap: 0; }
+      th, td { padding-inline: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p>台酒行銷企劃 A04</p>
+      <h1>記憶卡自測</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="home" aria-labelledby="home-title">
+      <div class="panel settings">
+        <div class="heading">
+          <h2 id="home-title" tabindex="-1">選擇練習單元</h2>
+          <p class="muted">每回 10 題</p>
+        </div>
+        <div class="setting-fields">
+          <div><label for="unit">單元</label><select id="unit"></select></div>
+          <div><label for="mode">作答方式</label><select id="mode">
+            <option value="mixed">混合（單選 5、填空 5）</option>
+            <option value="fill">只填空</option>
+            <option value="choice">只單選</option>
+          </select></div>
+        </div>
+        <p class="counts muted" id="counts"></p>
+        <div class="actions">
+          <button type="button" class="primary" id="start">開始抽題</button>
+        </div>
+        <p class="reminder muted">從<a class="source" href="https://chatgpt.com/library?file_id=libfile_082b00db87e08191957dd8d09a18c18c&amp;account_id=personal" target="_blank" rel="noopener">《主要名詞記憶卡(3)》</a>的原文挖空。交卷後可對照完整卡片。</p>
+      </div>
+      <section class="panel history" aria-labelledby="history-title">
+        <div class="heading">
+          <h2 id="history-title">得分紀錄</h2>
+          <p class="muted" id="storage-note"></p>
+        </div>
+        <p class="empty" id="empty">完成一回後，分數會顯示在這裡。</p>
+        <div class="records" id="records" hidden>
+          <table>
+            <thead><tr><th scope="col">時間</th><th scope="col">單元</th><th scope="col">得分</th></tr></thead>
+            <tbody id="scores"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+    <section id="quiz" aria-labelledby="quiz-title" hidden>
+      <div class="heading topline">
+        <div>
+          <h2 id="quiz-title" tabindex="-1"></h2>
+          <p id="progress" class="muted"></p>
+        </div>
+        <button type="button" id="quit">回單元</button>
+      </div>
+      <form id="quiz-form" autocomplete="off">
+        <div id="questions"></div>
+        <div class="actions bottom-actions">
+          <button type="submit" class="primary">交卷看答案</button>
+          <p class="error" id="quiz-error" role="alert"></p>
+        </div>
+      </form>
+    </section>
+    <section id="review" class="panel" aria-labelledby="review-title" hidden>
+      <h2 id="review-title" tabindex="-1">本回得分</h2>
+      <p class="score" id="result-score"></p>
+      <p class="reminder muted" id="save-status"></p>
+      <div class="actions">
+        <button type="button" class="primary" id="retry">同單元再抽 10 題</button>
+        <button type="button" id="back">回單元與得分紀錄</button>
+      </div>
+      <ol class="results" id="results"></ol>
+    </section>
+  </main>
+  <script type="application/json" id="question-bank">[{"id":"01","title":"市場環境與策略","cards":[{"id":"01-1","title":"心理三階段","parts":["","需要","（","感到欠缺","）、","慾望","（","想滿足需求","）、","需求","（","有能力購買","）"]},{"id":"01-2","title":"行銷近視","parts":["企業只關注自己的","產品與規格","，忽略","顧客真正的需要","。"]},{"id":"01-3","title":"行銷 4P","parts":["","產品","、","價格","、","通路","、","推廣",""]},{"id":"01-4","title":"行銷 4C（消費者角度）","parts":["","顧客需求","、","成本","、","便利性","、","溝通",""]},{"id":"01-5","title":"需求與對應行銷","parts":["","負需求"," → ","扭轉性行銷","\n","無需求"," → ","刺激性行銷","\n","潛在需求"," → ","開發性行銷","\n","衰退需求"," → ","再行銷","\n","不規則需求"," → ","調和性行銷","\n","飽和需求"," → ","維護性行銷","\n","超額需求"," → ","低行銷","\n","有害需求"," → ","反行銷",""]},{"id":"01-6","title":"總體環境 *113","parts":["","人口統計","、","經濟","、","社會文化","、","政治法律","、","科技","、","自然環境",""]},{"id":"01-7","title":"個體環境 *113","parts":["","供應商","、","行銷中間機構","、","財務機構","、","顧客","、","競爭者","、","工會","、","特殊利益團體","、","社區","、","股東",""]},{"id":"01-8","title":"SWOT","parts":["","優勢"," S、","劣勢"," W 屬企業","內部","\n","機會"," O、","威脅"," T 屬","外部環境",""]},{"id":"01-9","title":"SMART","parts":["","具體","、","可衡量","、","可達成","、","相關","、","有時限",""]},{"id":"01-10","title":"競爭四種模式","parts":["","慾望競爭","是不同願望搶同一筆預算；","本質競爭","是同一需要有不同滿足方式；\n","型式競爭","是同類產品的不同款式；","品牌競爭","是相近商品的不同品牌。"]},{"id":"01-11","title":"BCG 矩陣","parts":["兩軸是","市場成長率","、","相對市場占有率","。\n高成長高市占是","明星","，高成長低市占是","問題兒童","，低成長高市占是","金牛","，低成長低市占是","老狗","。"]},{"id":"01-12","title":"波特五力","parts":["","產業內既有競爭","、","潛在進入者威脅","、","替代品威脅","、","購買者議價力","、","供應商議價力",""]},{"id":"01-13","title":"波特三種競爭策略","parts":["","成本領導","靠成本優勢，","差異化","提供顧客重視的獨特價值，","集中化","聚焦特定市場區隔。"]},{"id":"01-14","title":"安索夫矩陣","parts":["既有產品 × 既有市場＝","市場滲透","\n既有產品 × 新市場＝","市場發展","\n新產品 × 既有市場＝","產品發展","\n新產品 × 新市場＝","多角化",""]}]},{"id":"02","title":"研究與 STP","cards":[{"id":"02-1","title":"R 研究｜行銷管理五步驟 1","parts":["調查、","蒐集資訊","、了解","需求與競爭者","。"]},{"id":"02-2","title":"STP｜行銷管理五步驟 2","parts":["","市場區隔"," Segmentation、","選擇目標市場"," Targeting、","定位"," Positioning"]},{"id":"02-3","title":"MM 行銷組合｜行銷管理五步驟 3","parts":["4P：","產品","、","價格","、","通路","、","推廣",""]},{"id":"02-4","title":"I 執行｜行銷管理五步驟 4","parts":["","採購","、","生產","、","上架","、實際","販售","與","推廣",""]},{"id":"02-5","title":"C 控制｜行銷管理五步驟 5","parts":["績效、","評估","、","比較目標","、","改善與調整",""]},{"id":"02-6","title":"資料來源 *113","parts":["","初級資料","（當前問題新蒐集）、","次級資料","（取用舊資料）"]},{"id":"02-7","title":"資料三種研究方法 *113","parts":["","問卷調查訪談法","、","觀察法","、","實驗法","（條件比較）"]},{"id":"02-8","title":"行銷資訊研究類型","parts":["","探索性","（找線索、釐清問題）、","描述性","（呈現人數、比例、頻率等）、","因果性","（改變條件並控制干擾，用來檢驗效果）"]},{"id":"02-9","title":"行銷資訊三個系統","parts":["","監控系統","、","研究系統","、","決策支援系統",""]},{"id":"02-10","title":"兩類抽樣","parts":["機率抽樣：","單純隨機","、","分層","、","集群","、","系統","\n非機率抽樣：","便利","、","判斷","、","雪球","、","配額",""]},{"id":"02-11","title":"信度與效度","parts":["","信度","（看結果是否穩定一致）、","效度","（看工具是否測到想測的概念）"]},{"id":"02-12","title":"異質市場 *112","parts":["市場中的消費者在","需求","、","偏好","或","購買行為","上有差異。"]},{"id":"02-13","title":"區隔變數 *111","parts":["","地理","、","人口統計","、","心理","、","行為",""]},{"id":"02-14","title":"目標市場行銷 STP","parts":["","市場區隔","、","選擇目標市場","、","定位",""]},{"id":"02-15","title":"行銷 STP 市場覆蓋型","parts":["","單一區隔集中化","、","選擇性專業化","、","產品專業化","、","市場專業化","、","全市場覆蓋",""]},{"id":"02-16","title":"行銷 STP 區隔四條件","parts":["","可衡量","、","足量市場","、","可接近","、","可行性",""]},{"id":"02-17","title":"目標市場評估（區隔的）","parts":["","規模與成長性","、","結構吸引力","、","企業的目標與資源","\n","區隔是否有效","、","競爭者狀況","、","產品與市場特性",""]},{"id":"02-18","title":"目標市場三策略 *112","parts":["","無差異行銷","、","差異化行銷","、","集中行銷",""]},{"id":"02-19","title":"產品定位與知覺圖","parts":["找出","競爭品牌","和","顧客比較基準"," → 標出顧客感知的","品牌相對位置"," → 找到目標顧客的","理想點"," → ","選定位",""]}]},{"id":"03","title":"產品與品牌","cards":[{"id":"03-1","title":"新產品開發七步驟","parts":["","創意發想"," → ","創意篩選"," → ","概念測試與發展"," → ","商業分析"," → ","產品開發與測試"," → ","試銷"," → ","上市",""]},{"id":"03-2","title":"新產品三種測試","parts":["","概念測試","、","產品測試","、","試銷",""]},{"id":"03-3","title":"新產品三種試銷","parts":["","控制下試銷","、","模擬試銷","、","標準試銷",""]},{"id":"03-4","title":"創新擴散五採用者","parts":["","創新者"," → ","早期採用者"," → ","早期大眾"," → ","晚期大眾"," → ","落後者",""]},{"id":"03-5","title":"產品生命週期 *112","parts":["","導入期","、","成長期","、","成熟期","、","衰退期",""]},{"id":"03-6","title":"產品三層次與五層次","parts":["三層次：","核心產品","、","有形產品","、","引申產品","\n五層次：","核心利益","、","一般產品","、","期望產品","、","引申產品","、","潛在產品",""]},{"id":"03-7","title":"產品組合四維度","parts":["","廣度","（產品線數）、","長度","（各線的品項總數）、","深度","（個別品項的變體）、","一致性","（各線在用途、製造或通路上的關聯）"]},{"id":"03-8","title":"家族與個別品牌 *110","parts":["家族品牌（","知名度","、","節省推廣成本","）、個別品牌（","各自定位","、","投入風險","）"]},{"id":"03-9","title":"品牌成長策略","parts":["既有品牌 × 既有品類＝","產品線延伸","\n既有品牌 × 新品類＝","品牌延伸","\n新品牌 × 既有品類＝","多品牌","\n新品牌 × 新品類＝","新品牌策略",""]},{"id":"03-10","title":"品牌權益五大資產","parts":["","品牌忠誠度","、","品牌知名度","、","知覺品質","、","品牌聯想","、","其他專屬品牌資產",""]}]},{"id":"04","title":"訂價","cards":[{"id":"04-1","title":"三個訂價方向","parts":["","成本導向","、","競爭導向","、","顧客／需求導向",""]},{"id":"04-2","title":"刮脂 vs. 滲透訂價","parts":["","刮脂","：先定","高價","，適合差異明顯、有願付高價客群的新品。\n","滲透","：先","低價格","擴大採用，顧客價格敏感、成本能支撐。"]},{"id":"04-3","title":"促銷定價方式 *110","parts":["","招徠","（低價帶路雞）、","特殊事件","、","特定顧客","、","現金回饋","、","低利融資","、","延長付款","、","保固與服務","、","心理折扣",""]},{"id":"04-4","title":"促銷定價方式（缺點） *110","parts":["","壓縮毛利","、","拉低顧客參考價格","、","養成折扣習慣","、","提前透支未來需求","、","價格戰",""]},{"id":"04-5","title":"需求價格彈性與總收入","parts":["","需求量變動百分比"," ÷ ","價格變動百分比","\n其他條件不變，小幅漲價時，需求富有彈性總收入傾向","下降","，需求缺乏彈性則傾向","上升","。\n以","絕對值","判斷彈性大小。大於 1 為","富有彈性","，小於 1 為","缺乏彈性","，等於 1 為","單一彈性","。"]},{"id":"04-6","title":"兩條計算式","parts":["損益兩平銷量＝","固定成本"," ÷（","單位售價","－","單位變動成本","）。\n目標報酬價格＝","單位成本","＋（","投資金額"," × ","目標投資報酬率","）÷ ","預計銷售量","。"]}]},{"id":"05","title":"通路","cards":[{"id":"05-1","title":"通路長度 *111","parts":["","中間商階層","，如","一階","、","二階","、","三階","。"]},{"id":"05-2","title":"通路廣度 *111","parts":["","密集性配銷","、","選擇性配銷","、","獨佔性配銷",""]},{"id":"05-3","title":"通路六流","parts":["","商品流","、","所有權流","、","金錢流","、","資訊流","、","交涉流","、","推廣流",""]},{"id":"05-4","title":"HMS 與 VMS","parts":["","水平行銷系統"," HMS：同一通路層級的合作，例如幾家零售店合辦促銷。\n","垂直行銷系統"," VMS：整合不同層級，例如品牌商與加盟門市依契約運作。"]},{"id":"05-5","title":"VMS 垂直行銷系統","parts":["","所有權式","（共同所有權）、","管理式","（領導者的影響力）、","契約式","（合約）"]},{"id":"05-6","title":"配銷商或批發商 *114","parts":["","銷售與促銷","、","採購與商品組合","、","大宗分裝與拆零","、","倉儲","、","運輸","、","融資","、","風險承擔","、","市場資訊","、","服務諮詢",""]},{"id":"05-7","title":"通路衝突三型","parts":["","水平衝突","、","垂直衝突","、","多重通路衝突",""]},{"id":"05-8","title":"通路衝突的原因 *114","parts":["","目標不一致","、","角色與權責不明","、","認知差異溝通不足","、","定價與促銷失衡","、","區域與客群重疊","、","資源利益分配不均",""]},{"id":"05-9","title":"通路商的自有品牌 *112","parts":["","提高毛利","、","通路差異","、","顧客通路忠誠","、","與廠商議價能力","、","掌握規格與定價",""]},{"id":"05-10","title":"無店面零售 *110","parts":["","自動販賣機","、","直銷","、","地攤","、","直效行銷",""]}]},{"id":"06","title":"推廣","cards":[{"id":"06-1","title":"推廣計畫四步驟 *111","parts":["","界定目標對象","、","設定推廣目標","、","編製推廣預算","、","擬定推廣組合",""]},{"id":"06-2","title":"推廣計畫補充 *111","parts":["","設計訊息","、","選擇溝通管道或媒體","、","競爭環境","、","整合行銷"," IMC\nIMC 是在協調上述安排，讓訊息","一致","、彼此支持。"]},{"id":"06-3","title":"推廣組合 *111","parts":["","廣告","、","人員銷售","、","促銷","、","公共關係",""]},{"id":"06-4","title":"整合行銷傳播 IMC","parts":["","付費媒體","、","自有媒體","、","贏得媒體","（由公眾角度）"]},{"id":"06-5","title":"推力與拉力","parts":["","推力","：以折讓、陳列補助等誘因讓","中間商","願意推。\n","拉力","：對","消費者","溝通，消費者主動尋找或門市詢問。"]},{"id":"06-6","title":"促銷對象 *110","parts":["","消費者","、","企業與銷售人員","、","經銷商","（偏好）"]},{"id":"06-7","title":"針對促銷經銷商 *110","parts":["目的：爭取","進貨","、","上架","、","陳列","、","推薦","\n工具：","進貨折讓","、","免費商品","、","廣告補助","、","陳列津貼",""]},{"id":"06-8","title":"行銷預算補充考量 *114","parts":["","目標與任務","、","目標受眾與媒體成本","、","資源預期效益",""]},{"id":"06-9","title":"影響行銷預算因素 *114","parts":["","產品生命週期","、","市場占有率與顧客基礎","、","所需廣告頻率","、","競爭程度與訊息干擾","、","產品替代性與差異化程度",""]},{"id":"06-10","title":"預算四種編列法","parts":["","量力而為法","、","銷售百分比法","、","競爭平位法","、","目標任務法",""]},{"id":"06-11","title":"人員銷售七步驟","parts":["","尋求商機"," → ","篩選銷售商機"," → ","簡報前準備"," → ","發展銷售提案與簡報"," → ","處理質疑"," → ","結束銷售"," → ","跟催與追蹤",""]},{"id":"06-12","title":"AIDA","parts":["","注意"," Attention → ","興趣"," Interest → ","慾望"," Desire → ","行動"," Action"]},{"id":"06-13","title":"反應層級 *114","parts":["","知曉"," → ","了解"," → ","喜愛"," → ","偏好"," → ","確信"," → ","購買",""]}]},{"id":"07","title":"購買角色與決策","cards":[{"id":"07-1","title":"消費者角色 *114","parts":["","發起者","、","影響者","、","決定者","、","購買者","、","使用者",""]},{"id":"07-2","title":"採購中心六角色","parts":["","發起者","（提需求）、","影響者","（提供資訊規格）、","守門員","（掌握資訊流）、","決策者","（拍板）、","購買者","（執行採購）、","使用者","（實際使用）"]},{"id":"07-3","title":"引伸性需求","parts":["也稱","衍生需求","，來自","下游對成品的需求","。"]},{"id":"07-4","title":"採購三種類型","parts":["","直接重購","、","修正重購","、","全新採購",""]},{"id":"07-5","title":"組織購買八步驟","parts":["","問題確認"," → ","一般需求描述"," → ","設定產品規格"," → ","尋求供應商"," → ","徵求報價"," → ","選擇供應商"," → ","實際採購訂約"," → ","績效評估",""]},{"id":"07-6","title":"購買決策五階段 *112 *113","parts":["","需求確認","、","資訊搜尋","、","方案評估","、","購買決策","、","購後行為","（同購買程序）"]},{"id":"07-7","title":"購買資訊三決策 *112","parts":["","例行決策","、","有限決策","（掌握部分資訊）、","廣泛決策","（需大量評估）"]},{"id":"07-8","title":"購買決策來源 *114","parts":["","個人來源","、","商業來源","、","公共來源","、","經驗來源",""]},{"id":"07-9","title":"購前資訊搜尋因素 *110","parts":["","價格高","、","產品複雜度高","、","規格差異大","、","知覺風險高","、","涉入程度高","、","購買頻率低","、","新奇不熟悉","、","難事前判斷",""]},{"id":"07-10","title":"涉入程度 *112","parts":["","個人因素","、","產品因素","、","情境因素",""]},{"id":"07-11","title":"知覺風險六種 *113","parts":["","財務","、","功能","、","身體","、","心理","、","社會","、","時間",""]},{"id":"07-12","title":"AIETA 新品採用","parts":["","知曉"," → ","興趣"," → ","評估"," → ","試用"," → ","接納",""]}]},{"id":"08","title":"消費者心理與群體","cards":[{"id":"08-1","title":"馬斯洛五需要 *113","parts":["","生理","、","安全","、","社會","、","尊重","、","自我實現",""]},{"id":"08-2","title":"消費者心理需求 *110","parts":["","成就需求","、","依附需求","、","秩序需求",""]},{"id":"08-3","title":"消費者價值觀 *114","parts":["","功能","、","社會","、","情感","、","求知","、","條件",""]},{"id":"08-4","title":"內在力量 *112","parts":["","動機","、","知覺","、","學習記憶","、","態度","、","人格與自我概念",""]},{"id":"08-5","title":"動機衝突 *114","parts":["","雙趨衝突","、","雙避衝突","、","趨避衝突",""]},{"id":"08-6","title":"態度 ABC","parts":["","情感","（喜不喜歡）、","行為","（傾向怎麼做）、","認知","（怎麼理解或相信）"]},{"id":"08-7","title":"知覺選擇注意力","parts":["","暴露","（要不要看）、","注意","（看哪裡）、","扭曲","（怎麼解讀）、","記憶","（留下什麼）"]},{"id":"08-8","title":"消費者刺激 *111","parts":["","尺寸大小","、","刺激強度高低","、","對比明顯","、","具有動態","、","位置醒目","、","新奇或出乎預期",""]},{"id":"08-9","title":"選擇性注意 *111","parts":["面對","大量刺激","時，只會選擇其中","一部分","加以注意，其餘則","忽略","的知覺過程。"]},{"id":"08-10","title":"正負向增強 *110","parts":["","正向增強","：加入正向刺激。\n","負向增強","：移除負向刺激。"]},{"id":"08-11","title":"觀察學習四條件 *111","parts":["","注意"," → ","保留","（記住）→ ","動作再現"," → ","動機",""]},{"id":"08-12","title":"參考來源 *113","parts":["參考團體：","資訊型","、","規範型","、","價值表現型","\n意見領袖：","推薦","、","評測","、","示範",""]},{"id":"08-13","title":"群體影響力因素 *112","parts":["","產品因素","、","群體因素","、","個人因素",""]},{"id":"08-14","title":"綠色消費者 *111","parts":["","重視環境影響","、","主動查標示資訊","、","實踐減量消費","、","願意付綠色溢價","、","環保品牌高認同與忠誠",""]},{"id":"08-15","title":"擁擠影響 *113","parts":["","人群擁擠","、","空間擁擠","。（因應的企業對策）"]}]},{"id":"09","title":"購後與服務","cards":[{"id":"09-1","title":"期望失驗 *112 *113","parts":["比較","知覺表現","與","事前期望","。\n","正向失驗","：表現高於期望；","期望確認","：表現符合期望；","負向失驗","：表現低於期望。"]},{"id":"09-2","title":"購後認知與因應 *110","parts":["購後認知失調：","信念態度或行為","已不一致。\n因應四項：","尋找支持原方案","、","重新評價","、","降低衝突因素","、","退貨或換貨","。"]},{"id":"09-3","title":"品牌忠誠度 *111","parts":["","品牌偏好"," × ","重複購買","判斷：","渴望性忠誠","、","惰性忠誠","、","高度忠誠","。"]},{"id":"09-4","title":"服務限制四特性","parts":["","無形性","、","不可分離性","、","易變性／異質性","、","易消逝性",""]},{"id":"09-5","title":"服務品質五構面","parts":["","有形性","、","可靠性","、","反應性","、","確保性","、","同理心",""]},{"id":"09-6","title":"PZB 五個缺口","parts":["① ","顧客期待"," ↔ ","管理者認知","\n② 管理者認知 ↔ ","服務規格","\n③ 服務規格 ↔ ","實際交付","\n④ 實際交付 ↔ ","對外承諾","\n⑤ 顧客期待 ↔ ","顧客實際感受",""]},{"id":"09-7","title":"服務行銷三角","parts":["","外部行銷","、","內部行銷","、","互動行銷",""]},{"id":"09-8","title":"關係行銷三種結合","parts":["","財務型","、","社交型","、","結構性",""]}]}]</script>
+  <script>
+    const units = JSON.parse(document.querySelector('#question-bank').textContent);
+    const all = { id: 'all', title: '全部單元', cards: units.flatMap(unit => unit.cards) };
+    const available = [...units, all];
+    const unitById = new Map(available.map(unit => [unit.id, unit]));
+    const get = id => document.getElementById(id);
+    const home = get('home');
+    const quiz = get('quiz');
+    const review = get('review');
+    const selector = get('unit');
+    const mode = get('mode');
+    const modeNames = { mixed: '混合', fill: '只填空', choice: '只單選' };
+    const form = get('quiz-form');
+    const storageKey = 'ttl-a04-comprehensive-quiz-scores-v1';
+    const dateFormat = new Intl.DateTimeFormat('zh-TW', { dateStyle: 'short', timeStyle: 'short' });
+    const questions = get('questions');
+    const equivalents = new Map([
+      ['可達成', ['可實現', '可達成性']], ['可衡量', ['可測量', '可衡量性']],
+      ['便利性', ['便利']], ['足量市場', ['足量', '足量性']], ['可行性', ['可行']],
+      ['引申產品', ['增益產品', '附加產品']], ['一般產品', ['一般性產品']],
+      ['衍生需求', ['引伸性需求', '引伸需求', '派生需求']],
+      ['顧客／需求導向', ['顧客導向', '需求導向']], ['獨佔性配銷', ['獨占性配銷', '獨家配銷']],
+      ['高價', ['較高價格']], ['低價格', ['低價']], ['刮脂', ['撇脂', '刮脂訂價', '撇脂訂價']],
+      ['滲透', ['滲透訂價', '滲透定價']], ['金牛', ['現金牛']],
+      ['慾望', ['欲望']], ['公眾關係', ['公共關係', '公關']], ['公共關係', ['公關', '公眾關係']],
+      ['了解', ['瞭解', '理解']], ['接納', ['採用', '接受']], ['扭曲', ['選擇性扭曲']],
+      ['保留', ['保持', '記住']], ['動作再現', ['再現', '重現', '動作重現']],
+      ['易變性／異質性', ['易變性', '異質性', '變異性']], ['易消逝性', ['易逝性', '不可儲存性']],
+      ['同理心', ['關懷性']], ['結構性', ['結構型', '結構性結合']],
+      ['訂約', ['簽約']], ['實際採購訂約', ['採購訂約', '採購簽約']],
+      ['規模與成長性', ['規模和成長性']], ['企業的目標與資源', ['企業目標與資源']],
+      ['知覺表現', ['實際表現', '知覺績效', '認知績效']], ['自然環境', ['自然']],
+      ['科技', ['技術', '科技環境']], ['顧客期待', ['顧客期望']],
+      ['理解', ['了解', '瞭解']], ['決定者', ['決策者']]
+    ]);
+    const unorderedLists = new Set([
+      '行銷 4P', '行銷 4C（消費者角度）', '總體環境', '個體環境', '波特五力',
+      'MM 行銷組合｜行銷管理五步驟 3', '資料三種研究方法', '行銷資訊三個系統',
+      '兩類抽樣', '異質市場', '區隔變數', '行銷 STP 市場覆蓋型', '行銷 STP 區隔四條件',
+      '目標市場評估（區隔的）', '目標市場三策略', '新產品三種試銷', '品牌權益五大資產',
+      '三個訂價方向', '促銷定價方式', '促銷定價方式（缺點）', '通路廣度', '通路六流',
+      '配銷商或批發商', '通路衝突三型', '通路衝突的原因', '通路商的自有品牌', '無店面零售',
+      '推廣組合', '整合行銷傳播 IMC', '促銷對象', '針對促銷經銷商', '行銷預算補充考量',
+      '影響行銷預算因素', '預算四種編列法', '消費者角色', '採購三種類型', '購買資訊三決策',
+      '購買決策來源', '購前資訊搜尋因素', '涉入程度', '知覺風險六種', '消費者心理需求',
+      '消費者價值觀', '內在力量', '動機衝突', '消費者刺激', '參考來源', '群體影響力因素',
+      '綠色消費者', '擁擠影響', '服務限制四特性', '服務品質五構面', '服務行銷三角', '關係行銷三種結合'
+    ]);
+    // 同一行列舉才可對調。帶各自定義的項目仍要對應原來的位置。
+    const unorderedRows = new Map([
+      ['BCG 矩陣', 0], ['期望失驗', 0], ['PZB 五個缺口', 0], ['購後認知與因應', 1]
+    ]);
+    const independentRows = new Set([
+      '需求與對應行銷', 'BCG 矩陣', '安索夫矩陣', '品牌成長策略', '兩條計算式', '正負向增強',
+      '期望失驗', 'PZB 五個缺口'
+    ]);
+    const bilingual = new Map([
+      ['市場區隔', 'Segmentation'], ['選擇目標市場', 'Targeting'], ['定位', 'Positioning'],
+      ['注意', 'Attention'], ['興趣', 'Interest'], ['慾望', 'Desire'], ['行動', 'Action'],
+      ['水平行銷系統', 'HMS'], ['垂直行銷系統', 'VMS'], ['整合行銷', 'IMC']
+    ]);
+    const distractorsByCard = {
+      '總體環境': '供應商、競爭者、顧客、行銷中間機構、財務機構、購買者議價力',
+      '個體環境': '人口統計、社會文化、政治法律、科技、自然環境、景氣循環',
+      'SMART': '可比較、可調整、具挑戰性、可複製、有一致性、可延展、可分工',
+      '行銷 4P': '人員、服務流程、有形展示、顧客需求、便利性、溝通',
+      'MM 行銷組合｜行銷管理五步驟 3': '人員、服務流程、有形展示、顧客需求、便利性、溝通',
+      '行銷 4C（消費者角度）': '顧客保留、顧客滿意度、產品、價格、通路、推廣',
+      '波特五力': '互補品帶動力、員工議價力、品牌忠誠度、現有顧客轉換率、政府監管壓力',
+      'BCG 矩陣': '明星、問題兒童、金牛、老狗、產業吸引力、企業競爭力、競爭者市占率、產品銷售成長率',
+      '安索夫矩陣': '市場滲透、市場發展、產品發展、多角化、品牌延伸、產品線延伸',
+      '資料三種研究方法': '次級資料分析、個案研究法、內容分析法、專家判斷法、銷售資料分析',
+      '區隔變數': '通路、定價、供應商、產品款式、品牌、促銷',
+      '新產品開發七步驟': '市場區隔、創意驗證、需求分析、知覺圖分析、品牌評估、使用調查',
+      '新產品三種試銷': '盲測試銷、展示試銷、集中試銷、限時試銷、公開試銷',
+      '品牌成長策略': '產品線延伸、品牌延伸、多品牌、新品牌策略、品牌授權、聯合品牌',
+      '通路廣度': '直接配銷、間接配銷、逆向配銷、雙重配銷、交叉配銷',
+      '通路六流': '人員流、服務流、庫存流、訂單流、客戶流、風險流',
+      '整合行銷傳播 IMC': '共享媒體、數位媒體、傳統媒體、戶外媒體',
+      '推廣組合': '產品包裝、展店、產品定價、通路管理、顧客區隔',
+      '推力與拉力': '競爭者、原料供應商、製造商、經銷商、零售商、終端顧客',
+      '預算四種編列法': '市場占有率法、顧客終身價值法、產品組合法、固定費率法、歷史平均法',
+      '消費者角色': '守門員、旁觀者、推薦者、記錄者、付款代理人',
+      '採購中心六角色': '付款代理人、評估者、核銷員、聯絡人',
+      '購買決策五階段': '尋求推薦、品牌定位、產品試用、品牌選擇、知覺評估、態度形成',
+      '知覺風險六種': '法規、營運、資安、品牌、運輸、環境',
+      '消費者心理需求': '權力需求、獨立需求、刺激需求、控制需求、求新需求',
+      '期望失驗': '選擇性知覺、購後失調、知覺差異、比較標準、事後歸因',
+      '服務限制四特性': '標準化、有形性、可分離性、可儲存性、可複製性',
+      '服務品質五構面': '可達性、效率性、完整性、可比較性、持續性',
+      'PZB 五個缺口': '顧客期待、管理者認知、服務規格、實際交付、對外承諾、顧客實際感受、知覺品質、滿意程度'
+    };
+    const distractorsByAnswer = {
+      '下降': '上升、維持不變、先升後降', '上升': '下降、維持不變、先降後升',
+      '初級資料': '次級資料、內部資料、外部資料、既有資料',
+      '次級資料': '初級資料、內部資料、外部資料、原始訪談資料',
+      '高價': '低價、跟隨市價、成本價', '低價格': '高價、跟隨市價、成本價',
+      '推力': '拉力、口碑擴散、垂直通路整合、直效行銷',
+      '拉力': '推力、經銷商促銷、業務獎金、通路聯盟',
+      '正向失驗': '期望確認、負向失驗、購後認知失調、購後合理化',
+      '負向失驗': '期望確認、正向失驗、購後認知失調、購後合理化',
+      '期望確認': '正向失驗、負向失驗、購後認知失調、購後合理化',
+      '信度': '效度、客觀性、鑑別度、代表性', '效度': '信度、客觀性、鑑別度、代表性',
+      '固定成本': '總變動成本、總利潤、固定資產、總銷售額',
+      '單位售價': '單位成本、單位毛利、單位固定成本、單位利潤',
+      '單位變動成本': '單位固定成本、單位總成本、單位毛利、單位利潤',
+      '目標投資報酬率': '目標毛利率、目標銷售成長率、資產周轉率、目標市占率',
+      '預計銷售量': '預計銷售額、預計生產成本、預計獲利額、預計庫存量'
+    };
+    let storageWorks = true;
+    let history = loadScores();
+    let attempt = null;
+    let completed = false;
+
+    function element(tag, text = '', className = '') {
+      const node = document.createElement(tag);
+      if (text) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+    function label(unit) {
+      return unit.id === 'all' ? unit.title : unit.id + ' ' + unit.title;
+    }
+    function shuffle(items) {
+      const result = [...items];
+      for (let n = result.length - 1; n > 0; n--) {
+        const m = Math.floor(Math.random() * (n + 1));
+        [result[n], result[m]] = [result[m], result[n]];
+      }
+      return result;
+    }
+    function normalize(value) {
+      const clean = value.normalize('NFKC').toLowerCase().trim();
+      if (/^[+-]?(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?$/.test(clean)) {
+        return String(Number(clean.replaceAll(',', '')));
+      }
+      return clean.replace(/[\s、。!?()]/g, '').replace(/\.+$/, '');
+    }
+    function sameAnswer(given, answer) {
+      const entered = normalize(given);
+      return [answer, ...(equivalents.get(answer) ?? [])].some(value => normalize(value) === entered);
+    }
+    function loadScores() {
+      try {
+        const rows = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        return Array.isArray(rows) ? rows.filter(row => row && unitById.has(row.unit)
+          && Number.isInteger(row.score) && row.score >= 0 && row.score <= 10
+          && typeof row.time === 'string' && Number.isFinite(Date.parse(row.time))) : [];
+      } catch {
+        storageWorks = false;
+        return [];
+      }
+    }
+    function saveScore(entry) {
+      const stored = storageWorks ? loadScores() : history;
+      history = [entry, ...stored];
+      if (!storageWorks) return false;
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(history));
+        return true;
+      } catch {
+        storageWorks = false;
+        return false;
+      }
+    }
+    function show(section, heading) {
+      home.hidden = section !== home;
+      quiz.hidden = section !== quiz;
+      review.hidden = section !== review;
+      window.scrollTo(0, 0);
+      get(heading).focus({ preventScroll: true });
+    }
+    function cardName(card) {
+      return card.title.replace(/(?:\s+\*\d+)+$/, '');
+    }
+    function answerForms(answer) {
+      return [answer, ...(equivalents.get(answer) ?? []), bilingual.get(answer)].filter(Boolean);
+    }
+    function appearsIn(text, words) {
+      const visible = normalize(text);
+      return words.some(word => visible.includes(normalize(word)));
+    }
+    function equivalent(a, b) {
+      return sameAnswer(a, b) || sameAnswer(b, a);
+    }
+    function questionStem(card, positions) {
+      const name = cardName(card);
+      const answers = positions.map(position => card.parts[position]);
+      if (answers.length === 2 && equivalent(...answers)) return null;
+      const forms = answers.flatMap(answerForms);
+      const rendered = card.parts.map((part, position) => {
+        const gap = positions.indexOf(position);
+        return gap < 0 ? part : positions.length === 1 ? '＿＿＿＿' : '【' + (gap + 1) + '】＿＿＿＿';
+      }).join('');
+      const clean = rendered.replace(/[（(][^()（）\n]+[）)]/g, note => appearsIn(note, forms) ? '' : note)
+        .replace(/\b[A-Za-z]+\b/g, word => forms.some(form => normalize(form) === normalize(word)) ? '' : word)
+        .replace(/[ \t]+(?=[、：\n]|$)/g, '');
+      const focused = name === 'BCG 矩陣' ? clean.replace(/，(?=(?:高|低)成長)/g, '\n')
+        : name === '期望失驗' ? clean.replaceAll('；', '\n') : clean;
+      const rows = focused.split('\n');
+      const maskedRows = rows.filter(row => row.includes('＿＿＿＿'));
+      const row = rows.indexOf(maskedRows[0]);
+      const unordered = answers.length === 2 && maskedRows.length === 1
+        && (unorderedLists.has(name) || unorderedRows.get(name) === row);
+      let prompt = independentRows.has(name) || appearsIn(focused, forms) ? maskedRows.join('\n') : focused;
+      if (unordered) prompt = prompt.replace(/(＿＿＿＿)[（(][^()（）\n]+[）)]/g, '$1');
+      if (appearsIn(prompt, forms)) return null;
+      const displayTitle = appearsIn(card.title, forms) ? '對照原卡內容' + card.title.slice(name.length) : card.title;
+      return { positions, title: card.title, displayTitle, full: card.parts.join(''), prompt, answers, unordered };
+    }
+    const stemsByCard = new Map();
+    function variants(card, type) {
+      if (!stemsByCard.has(card.id)) {
+        const positions = card.parts.flatMap((_, position) => position % 2 ? [position] : []);
+        const singles = positions.map(position => questionStem(card, [position])).filter(Boolean);
+        const pairs = positions.flatMap((a, i) => positions.slice(i + 1).map(b => questionStem(card, [a, b]))).filter(Boolean);
+        stemsByCard.set(card.id, { singles, pairs });
+      }
+      const { singles, pairs } = stemsByCard.get(card.id);
+      return type === 'fill' ? shuffle([...singles, ...pairs.filter(stem => stem.unordered)]) : [...shuffle(pairs), ...shuffle(singles)];
+    }
+    function affinity(a, b) {
+      return Number(a[0] === b[0]) + Number(a.at(-1) === b.at(-1)) * 2
+        + Number(a.length > 2 && a.slice(-2) === b.slice(-2)) * 3
+        - Math.abs(a.length - b.length) * 0.5;
+    }
+    const wordsByUnit = new Map(units.map(unit => [unit.id, [...new Set(unit.cards.flatMap(card => card.parts.filter((_, i) => i % 2)))]]));
+    const allWords = [...new Set([...wordsByUnit.values()].flat())];
+    function optionsFor(card, question) {
+      const { answers, prompt, unordered, displayTitle } = question;
+      const source = (distractorsByCard[cardName(card)] ?? '').split('、');
+      const local = wordsByUnit.get(card.id.slice(0, 2));
+      const used = [...answers];
+      // 資料近似的詞與顧客角色的上下位名稱有時也能符合語意。
+      const relatedMeaning = distractor => answers.some(answer => {
+        if (answer === '中間商') return ['經銷商', '零售商', '通路商'].includes(distractor);
+        if (answer === '消費者') return ['終端顧客', '使用者', '顧客'].includes(distractor);
+        return false;
+      });
+      function distractor(answer) {
+        const focused = (distractorsByAnswer[answer] ?? '').split('、');
+        const nearby = shuffle(local).sort((a, b) => affinity(b, answer) - affinity(a, answer));
+        const matched = shuffle(source).sort((a, b) => affinity(b, answer) - affinity(a, answer));
+        const pool = [...shuffle(focused), ...matched, ...nearby, ...allWords];
+        const result = pool.find(word => word && !word.includes('、') && !relatedMeaning(word) && !used.some(value => equivalent(word, value))
+          && !appearsIn(prompt, answerForms(word)) && !appearsIn(displayTitle, answerForms(word)));
+        if (!result) throw new Error('缺少可用的單選選項');
+        used.push(result);
+        return result;
+      }
+      if (answers.length === 1) {
+        const [a] = answers;
+        return shuffle([a, distractor(a), distractor(a), distractor(a)]);
+      }
+      const [a, b] = answers;
+      const x = distractor(a);
+      const y = distractor(b);
+      const pairs = [[a, b], [a, y], [x, b], [x, y]];
+      return shuffle(pairs.map(pair => (unordered ? shuffle(pair) : pair).join('、')));
+    }
+    function draw(unit, style, previous = []) {
+      const usedTopics = new Set();
+      const usedMasks = new Set();
+      const recent = new Set(previous.map(question => question.id));
+      const picked = [];
+      const types = style === 'mixed' ? ['choice', 'fill'] : [style];
+      for (const type of types) {
+        const quota = style === 'mixed' ? 5 : 10;
+        const candidates = shuffle(unit.cards).map(card => ({ card, stems: variants(card, type) }));
+        for (let i = 0; i < quota; i++) {
+          const ordered = candidates.filter(item => !usedTopics.has(item.card.id))
+            .concat(candidates.filter(item => usedTopics.has(item.card.id)));
+          let selection;
+          for (const item of ordered) {
+            const choices = item.stems.map(question => ({ question, key: item.card.id + '-' + question.positions.join('-') }));
+            const unused = choices.filter(choice => !usedMasks.has(choice.key));
+            const next = unused.find(choice => !recent.has(type + '-' + choice.key)) ?? unused[0];
+            if (next) {
+              selection = { ...next, card: item.card };
+              break;
+            }
+          }
+          if (!selection) throw new Error('原卡挖空組合不足');
+          const { card, question, key } = selection;
+          usedMasks.add(key);
+          usedTopics.add(card.id);
+          picked.push({ ...question, id: type + '-' + key, type,
+            options: type === 'choice' ? optionsFor(card, question) : [] });
+        }
+      }
+      return shuffle(picked);
+    }
+    function renderQuestion(question, index) {
+      const card = element('fieldset', '', 'panel question');
+      card.append(element('legend', '第 ' + (index + 1) + ' 題 · ' + (question.type === 'choice' ? '單選' : '填空')));
+      const label = element('p', cardName({ title: question.displayTitle }), 'card-name');
+      for (const year of question.displayTitle.match(/\*\d+/g) ?? []) label.append(element('sup', year));
+      card.append(label);
+      const prompt = element('p', question.prompt, 'prompt');
+      prompt.id = 'prompt-' + question.id;
+      card.append(prompt);
+      if (question.unordered) card.append(element('p', '兩項皆須答對，順序不限。', 'muted'));
+      if (question.type === 'choice') {
+        const options = element('div', '', 'options');
+        question.options.forEach((option, n) => {
+          const item = element('label', '', 'option');
+          const radio = element('input');
+          radio.type = 'radio';
+          radio.name = question.id;
+          radio.value = option;
+          item.append(radio, element('span', String.fromCharCode(65 + n) + '. ' + option));
+          options.append(item);
+        });
+        card.append(options);
+      } else {
+        const fields = element('div', '', 'fill-fields');
+        question.answers.forEach((_, index) => {
+          const input = element('input', '', 'fill-answer');
+          input.type = 'text';
+          input.name = question.id;
+          input.setAttribute('aria-describedby', prompt.id);
+          const caption = question.answers.length === 1 ? '填入空格的原卡內容' : '【' + (index + 1) + '】填入一項';
+          input.setAttribute('aria-label', caption);
+          input.placeholder = caption;
+          input.maxLength = 70;
+          fields.append(input);
+        });
+        card.append(fields);
+      }
+      return card;
+    }
+    function updateCount() {
+      const count = unitById.get(selector.value).cards.length;
+      get('counts').textContent = count + ' 張記憶卡';
+    }
+    function start(unit, style) {
+      const previous = attempt?.unit === unit.id && attempt.mode === style ? attempt.questions : [];
+      const sampled = draw(unit, style, previous);
+      attempt = { unit: unit.id, mode: style, questions: sampled };
+      completed = false;
+      get('quiz-title').textContent = label(unit);
+      questions.replaceChildren(...sampled.map(renderQuestion));
+      get('quiz-error').textContent = '';
+      updateProgress();
+      show(quiz, 'quiz-title');
+    }
+    function readAnswers() {
+      const data = new FormData(form);
+      return attempt.questions.map(question => {
+        const inputs = data.getAll(question.id).map(value => value.trim());
+        return question.type === 'fill' ? inputs : inputs[0] ?? '';
+      });
+    }
+    function hasAnswer(question, given) {
+      if (question.type === 'choice') return Boolean(normalize(given));
+      return given.length === question.answers.length && given.every(value => normalize(value));
+    }
+    function updateProgress() {
+      const answered = readAnswers().filter((value, index) => hasAnswer(attempt.questions[index], value)).length;
+      get('progress').textContent = '已作答 ' + answered + '／' + attempt.questions.length + ' 題';
+      get('quiz-error').textContent = '';
+    }
+    function grade(question, given) {
+      const answers = question.answers;
+      const parts = question.type === 'choice' ? given.split('、') : given;
+      if (parts.length !== answers.length) return false;
+      const matches = values => values.every((value, index) => sameAnswer(value, answers[index]));
+      return matches(parts) || (question.unordered && matches([...parts].reverse()));
+    }
+    function showResults(answers) {
+      let correct = 0;
+      let choice = 0;
+      let fill = 0;
+      const items = attempt.questions.map((question, i) => {
+        const matched = grade(question, answers[i]);
+        if (matched) {
+          correct++;
+          if (question.type === 'choice') choice++;
+          else fill++;
+        }
+        const li = element('li', '', 'result-item');
+        li.append(
+          element('p', '第 ' + (i + 1) + ' 題 · ' + (matched ? '答對' : '答錯') + ' · ' + question.title,
+            'result-meta ' + (matched ? 'correct' : 'wrong')),
+          element('p', question.prompt, 'prompt'),
+          element('p', '你的答案　' + (Array.isArray(answers[i]) ? answers[i].join('、') : answers[i])),
+          element('p', '正確答案　' + question.answers.join('、') + (question.unordered ? '（順序不限）' : ''), 'answer-key'),
+          element('p', '完整卡片\n' + question.full, 'card-text')
+        );
+        return li;
+      });
+      const saved = saveScore({ unit: attempt.unit, mode: attempt.mode, score: correct, time: new Date().toISOString() });
+      const totalChoice = attempt.questions.filter(question => question.type === 'choice').length;
+      const scores = [element('strong', correct + '／10')];
+      if (totalChoice) scores.push(element('span', '單選 ' + choice + '／' + totalChoice));
+      if (totalChoice < 10) scores.push(element('span', '填空 ' + fill + '／' + (10 - totalChoice)));
+      get('result-score').replaceChildren(...scores);
+      get('save-status').textContent = saved ? '得分已記錄。' : '瀏覽器無法保存，這次得分會留在目前頁面。';
+      get('results').replaceChildren(...items);
+      renderHistory();
+      show(review, 'review-title');
+    }
+    function renderHistory() {
+      get('storage-note').textContent = storageWorks ? '記錄在此瀏覽器' : '目前只能在此頁保留分數';
+      get('empty').hidden = history.length > 0;
+      get('records').hidden = history.length === 0;
+      get('scores').replaceChildren(...history.map(entry => {
+        const tr = element('tr');
+        const source = entry.mode && modeNames[entry.mode] ? modeNames[entry.mode] : '舊版';
+        tr.append(element('td', dateFormat.format(new Date(entry.time))), element('td', label(unitById.get(entry.unit)) + ' · ' + source),
+          element('td', entry.score + '／10'));
+        return tr;
+      }));
+    }
+    for (const unit of available) {
+      const option = element('option', label(unit));
+      option.value = unit.id;
+      selector.append(option);
+    }
+    selector.addEventListener('change', updateCount);
+    get('start').addEventListener('click', () => start(unitById.get(selector.value), mode.value));
+    get('retry').addEventListener('click', () => start(unitById.get(attempt.unit), attempt.mode));
+    get('back').addEventListener('click', () => show(home, 'home-title'));
+    get('quit').addEventListener('click', () => {
+      if (readAnswers().flat().every(answer => !normalize(answer)) || window.confirm('這回還沒交卷。要回到單元選擇嗎？')) {
+        show(home, 'home-title');
+      }
+    });
+    form.addEventListener('input', () => { if (attempt && !completed) updateProgress(); });
+    form.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && event.target.classList.contains('fill-answer')) event.preventDefault();
+    });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!attempt || completed) return;
+      const answers = readAnswers();
+      const blank = answers.findIndex((answer, index) => !hasAnswer(attempt.questions[index], answer));
+      if (blank !== -1) {
+        get('quiz-error').textContent = '還有題目未作答，請先完成第 ' + (blank + 1) + ' 題。';
+        const fields = [...questions.children[blank].querySelectorAll('input')];
+        const emptyField = fields.find(input => input.type === 'text' && !normalize(input.value));
+        (emptyField ?? fields[0]).focus();
+        return;
+      }
+      completed = true;
+      showResults(answers);
+    });
+    updateCount();
+    renderHistory();
+  </script>
+</body>
+</html>
