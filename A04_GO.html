@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#18364b">
+<title>類別圖卡｜行銷與消費者行為</title>
+<style>
+  :root {
+    color-scheme: light;
+    --navy: #18364b;
+    --ink: #183142;
+    --muted: #4c6573;
+    --blue: #285a75;
+    --line: #ccd9de;
+    --paper: #f1f5f4;
+    --white: #fff;
+    --green: #19604e;
+    --mist: #e6f0f5;
+    --mint: #e3f0e9;
+    --content: 39rem;
+    --gutter: clamp(.75rem, 4vw, 1.25rem);
+    font-family: system-ui, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.5;
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; min-width: 0; }
+  button, summary { font: inherit; }
+  button, a, summary { touch-action: manipulation; }
+  button { color: inherit; cursor: pointer; }
+  a { color: inherit; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid #497e9f; outline-offset: 3px; }
+  .shell { width: min(100%, var(--content)); margin-inline: auto; padding-inline: var(--gutter); }
+  .top { background: var(--navy); color: var(--white); border-bottom: 4px solid #7cb6a2; }
+  .top-inner {
+    display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+    position: relative;
+    padding-top: calc(.8rem + env(safe-area-inset-top, 0px)); padding-bottom: .85rem;
+  }
+  .series { margin: 0 0 .12rem; color: #cadddf; font-size: .81rem; }
+  .app-title { margin: 0; font-size: 1.515rem; line-height: 1.24; font-weight: 760; }
+  .catalog > summary {
+    display: flex; align-items: center; gap: .55rem; list-style: none; cursor: pointer;
+    justify-content: center; padding: .45rem .72rem; min-height: 44px;
+    border: 1px solid #879eaa; border-radius: .66rem; color: var(--white);
+  }
+  .catalog > summary::-webkit-details-marker { display: none; }
+  .catalog > summary:focus-visible { outline-color: #d2eee2; }
+  .catalog-icon {
+    width: .9rem; height: .75rem; border-block: 2px solid currentColor;
+    background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+  }
+  .catalog-box {
+    position: absolute; inset: calc(100% + 6px) var(--gutter) auto;
+    z-index: 5; overflow: auto;
+    max-height: 66vh; max-height: 66dvh;
+    color: var(--ink); background: var(--white); border: 1px solid var(--line);
+    border-radius: .85rem; box-shadow: 0 14px 32px #1232452b;
+    overscroll-behavior: contain;
+  }
+  .catalog-box h2 {
+    margin: 0; padding: .52rem .85rem; font-size: .85rem;
+    background: var(--mist); color: var(--navy);
+  }
+  .catalog-box h2.matrix-label { background: var(--mint); color: var(--green); }
+  .catalog-box ul { list-style: none; padding: 0; margin: 0; }
+  .catalog-box li + li { border-top: 1px solid #e3eaed; }
+  .catalog-box a { display: block; padding: .66rem .85rem; min-height: 44px; text-decoration: none; }
+  .catalog-box a[aria-current] { background: #eef4f7; color: var(--navy); font-weight: 720; }
+  .catalog-box a:focus-visible { outline-offset: -3px; }
+  .reader { padding-top: .9rem; padding-bottom: 1.5rem; }
+  .enhanced .reader { padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); }
+  .categories {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .2rem; padding: .24rem;
+    border: 1px solid var(--line); border-radius: .8rem; background: #e7edeb;
+    margin: 0 0 .9rem;
+  }
+  .categories a {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 44px; text-decoration: none;
+    border-radius: .6rem; font-size: clamp(.78rem, 3.8vw, .94rem); font-weight: 680;
+  }
+  .categories a[aria-current] { color: var(--white); background: var(--navy); }
+  .categories a[data-group="matrix"][aria-current] { background: var(--green); }
+  .slide {
+    overflow: clip; background: var(--white); border: 1px solid var(--line);
+    border-radius: 1rem; padding: clamp(.85rem, 4.2vw, 1.5rem);
+    box-shadow: 0 5px 18px #203f4b0a; scroll-margin-top: .6rem;
+    --accent: var(--blue);
+  }
+  .slide + .slide { margin-top: .85rem; }
+  .enhanced .slide { margin-top: 0; touch-action: pan-y pinch-zoom; }
+  .slide[data-group="matrix"] { --accent: var(--green); }
+  .slide-title {
+    margin: 0 0 .8rem; font-size: clamp(1.38rem, 6vw, 1.86rem);
+    font-weight: 760; line-height: 1.25; color: var(--ink); overflow-wrap: anywhere;
+  }
+  .slide-title::before {
+    display: block; content: ""; width: 2rem; height: .2rem;
+    border-radius: .1rem; background: var(--accent); margin-bottom: .58rem;
+  }
+  .slide-subtitle { margin: -.36rem 0 .84rem; font-size: .93rem; color: var(--muted); }
+  .steps { padding: 0; margin: 0; list-style: none; display: grid; gap: .65rem; }
+  .step {
+    display: grid; grid-template-columns: 2rem minmax(0,1fr); gap: .65rem;
+    align-items: center; min-height: 2.8rem; border: 1px solid #dbe6eb;
+    border-radius: .62rem; padding: .38rem .6rem; position: relative;
+    font-size: 1rem; font-weight: 650; background: #f7fafb;
+  }
+  .step + .step::before {
+    content: ""; position: absolute; height: .55rem; width: .28rem;
+    left: 1.47rem; top: -.65rem; background: var(--blue);
+    clip-path: polygon(35% 0, 65% 0, 65% 55%, 100% 55%, 50% 100%, 0 55%, 35% 55%);
+  }
+  .step-number {
+    display: grid; place-items: center; border-radius: .45rem; aspect-ratio: 1;
+    background: var(--mist); color: var(--navy); font-size: .89rem;
+    font-weight: 740; font-variant-numeric: tabular-nums;
+  }
+  .goals { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+  .goals li {
+    margin: 0; padding: .57rem .7rem; background: #f7fafb;
+    border-left: 3px solid #86aabd; border-radius: .32rem; font-weight: 650;
+  }
+  .note { margin-top: .85rem; padding: .65rem .75rem; background: var(--mist); border-radius: .65rem; }
+  .note h3 { margin: 0 0 .32rem; font-size: .88rem; color: var(--navy); }
+  .note ul {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .27rem .52rem; margin: 0; padding-left: 1.05rem; font-size: .9rem;
+  }
+  .note .short-note { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gaps { display: grid; gap: .57rem; padding: 0; margin: 0; list-style: none; }
+  .gaps li { background: #f7fafb; border: 1px solid #dbe6eb; border-radius: .62rem; padding: .45rem .5rem .58rem; }
+  .gap-label { margin: 0 0 .25rem; text-align: center; color: var(--muted); font-size: .8rem; font-weight: 700; }
+  .gap-pair { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: .25rem; align-items: center; text-align: center; font-size: .93rem; font-weight: 680; }
+  .gap-pair .gap-arrow { color: var(--blue); }
+  .matrix-table {
+    width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0;
+    border: 1px solid #b8cec1; border-radius: .66rem; overflow: hidden; text-align: center;
+  }
+  .matrix-table col:first-child { width: 33%; }
+  .matrix-table th, .matrix-table td {
+    padding: .86rem .24rem; vertical-align: middle;
+    overflow-wrap: anywhere; font-weight: 660; border-bottom: 1px solid #b8cec1;
+  }
+  .matrix-table tr > * + * { border-left: 1px solid #b8cec1; }
+  .matrix-table thead { color: var(--white); background: var(--green); }
+  .matrix-table thead th { padding-block: .58rem; }
+  .matrix-table tbody th { background: var(--mint); color: #184b40; }
+  .matrix-table tbody td { background: #f9fcfa; }
+  .matrix-table tbody tr:last-child > * { border-bottom: 0; }
+  .axis { display: block; font-size: .76rem; line-height: 1.35; }
+  .axis + .axis { margin-top: .22rem; }
+  .bottom {
+    position: fixed; z-index: 3; inset: auto 0 0; background: #fdfefe;
+    border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .bottom-inner {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .45rem;
+    align-items: center; padding-block: .58rem;
+  }
+  .pager-button {
+    min-height: 44px; padding: .35rem .3rem; border: 1px solid #a8bec9; border-radius: .62rem;
+    background: #fff; font-size: .94rem; font-weight: 690; white-space: nowrap;
+  }
+  .pager-button.next { background: var(--navy); border-color: var(--navy); color: var(--white); }
+  .pager-button:disabled { background: #edf1f1; border-color: #d7e1e2; color: #536471; cursor: default; }
+  .counter { margin: 0; text-align: center; font-size: .95rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .counter strong { color: var(--navy); font-size: 1.1rem; }
+  @media (min-width: 40rem) {
+    .reader { padding-top: 1.1rem; }
+    .slide-title { margin-bottom: 1rem; }
+    .step { font-size: 1.08rem; }
+    .matrix-table th, .matrix-table td { padding-block: 1rem; }
+  }
+  @media (max-width: 350px) {
+    .axis { font-size: .70rem; }
+    .matrix-table td { font-size: .9rem; }
+    .gap-pair { font-size: .86rem; }
+  }
+  .categories a[data-group="strong"][aria-current] { background: #75470e; }
+  .catalog-box h2.strong-label { background: #f5ebdb; color: #6d430d; }
+  .catalog-box .toc-strong-link {
+    display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  }
+  .toc-stars { color: #80501a; font-size: .91rem; letter-spacing: .06em; flex: none; }
+  .sort-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    column-gap: .62rem; padding: .28rem .42rem .28rem .62rem; margin: 0 0 .8rem;
+    background: #fcfaf6; border: 1px solid #dfd2ba; border-radius: .7rem;
+    color: #6d430d; font-size: .87rem; font-weight: 700;
+  }
+  .sort-buttons { display: flex; gap: .25rem; }
+  .sort-buttons button {
+    min-height: 44px; padding: .36rem .55rem;
+    border: 1px solid transparent; border-radius: .53rem; background: transparent;
+    font-weight: 660; font-size: .85rem; white-space: nowrap;
+  }
+  .sort-buttons button[aria-pressed="true"] {
+    background: #fff0d2; border-color: #ddc496; color: #5d360a;
+  }
+  .slide[data-group="strong"] { --accent: #946019; }
+  .point-heading { display: flex; justify-content: space-between; align-items: center; gap: .45rem; }
+  .point-heading .slide-title { min-width: 0; }
+  .priority {
+    flex: none; padding: .14rem .48rem; border-radius: .42rem;
+    margin-top: .13rem; font-weight: 800; font-size: 1rem;
+    color: #80501a; background: #fff0d2; letter-spacing: .05em;
+  }
+  .point-groups { display: grid; gap: .57rem; }
+  .point-group { border: 1px solid #e5dac4; border-radius: .67rem; background: #fffcf6; }
+  .point-group-label { margin: .54rem .68rem .04rem; color: #75470e; font-size: .88rem; }
+  .point-list { display: grid; gap: .35rem; margin: .45rem 0; padding: 0 .68rem; list-style: none; }
+  .point-list li { position: relative; padding: .32rem .18rem .32rem .87rem; font-weight: 620; }
+  .point-list li::before {
+    content: ""; width: .31rem; height: .31rem; border-radius: 50%;
+    background: #946019; position: absolute; top: .96em; left: .08rem;
+  }
+  .point-list li + li { border-top: 1px solid #eee4d2; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="shell top-inner">
+    <div>
+      <p class="series">行銷與消費者行為</p>
+      <h1 class="app-title">類別圖卡</h1>
+    </div>
+    <details class="catalog" id="catalog">
+      <summary><span class="catalog-icon" aria-hidden="true"></span>目錄</summary>
+      <nav class="catalog-box" aria-label="圖卡目錄">
+        <h2>流程與順序</h2><ul><li><a href="#card-01">行銷管理五步驟</a></li><li><a href="#card-02">行銷結構方案</a></li><li><a href="#card-03">新產品開發步驟</a></li><li><a href="#card-04">推廣計畫步驟</a></li><li><a href="#card-05">人員銷售步驟</a></li><li><a href="#card-06">AIDA</a></li><li><a href="#card-07">反應層級</a></li><li><a href="#card-08">組織採購步驟</a></li><li><a href="#card-09">消費者購買階段</a></li><li><a href="#card-10">AIETA 新品採用階段</a></li><li><a href="#card-11">馬斯洛需求</a></li><li><a href="#card-12">PZB 服務品質缺口</a></li><li><a href="#card-13">廠商定價目標</a></li><li><a href="#card-14">溝通要素</a></li></ul><h2 class="matrix-label">井字表格</h2><ul><li><a href="#card-15">SWOT</a></li><li><a href="#card-16">BCG 矩陣</a></li><li><a href="#card-17">安索夫矩陣</a></li><li><a href="#card-18">品牌成長策略</a></li><li><a href="#card-19">品牌忠誠度</a></li></ul><h2 class="strong-label">加強考點</h2><ul id="strong-contents"><li><a class="toc-strong-link" href="#card-20"><span>全面行銷觀念</span></a></li><li><a class="toc-strong-link" href="#card-21"><span>行銷效用</span></a></li><li><a class="toc-strong-link" href="#card-22"><span>競爭模式</span></a></li><li><a class="toc-strong-link" href="#card-23"><span>SMART 目標</span></a></li><li><a class="toc-strong-link" href="#card-24"><span>產品差異化構面</span></a></li><li><a class="toc-strong-link" href="#card-25"><span>產品定位方法</span><span class="toc-stars" aria-label="1 顆星">★</span></a></li><li><a class="toc-strong-link" href="#card-26"><span>異質市場</span></a></li><li><a class="toc-strong-link" href="#card-27"><span>有效市場區隔</span><span class="toc-stars" aria-label="1 顆星">★</span></a></li><li><a class="toc-strong-link" href="#card-28"><span>目標市場評估</span></a></li><li><a class="toc-strong-link" href="#card-29"><span>市場覆蓋</span></a></li><li><a class="toc-strong-link" href="#card-30"><span>影響創新擴散速度</span></a></li><li><a class="toc-strong-link" href="#card-31"><span>品牌特色</span><span class="toc-stars" aria-label="1 顆星">★</span></a></li><li><a class="toc-strong-link" href="#card-32"><span>品牌權益資產</span><span class="toc-stars" aria-label="1 顆星">★</span></a></li><li><a class="toc-strong-link" href="#card-33"><span>決定定價內在因素</span></a></li><li><a class="toc-strong-link" href="#card-34"><span>決定定價外在因素</span></a></li><li><a class="toc-strong-link" href="#card-35"><span>促銷定價缺點</span></a></li><li><a class="toc-strong-link" href="#card-36"><span>行銷通路的選擇</span></a></li><li><a class="toc-strong-link" href="#card-37"><span>通路衝突原因</span></a></li><li><a class="toc-strong-link" href="#card-38"><span>行銷預算考量</span><span class="toc-stars" aria-label="1 顆星">★</span></a></li><li><a class="toc-strong-link" href="#card-39"><span>廣告預算參考因素</span><span class="toc-stars" aria-label="2 顆星">★★</span></a></li><li><a class="toc-strong-link" href="#card-40"><span>廣告類型</span></a></li><li><a class="toc-strong-link" href="#card-41"><span>評估廣告效果</span></a></li><li><a class="toc-strong-link" href="#card-42"><span>購買資訊決策</span></a></li><li><a class="toc-strong-link" href="#card-43"><span>購前資訊搜尋因素</span><span class="toc-stars" aria-label="2 顆星">★★</span></a></li><li><a class="toc-strong-link" href="#card-44"><span>消費價值</span><span class="toc-stars" aria-label="1 顆星">★</span></a></li><li><a class="toc-strong-link" href="#card-45"><span>群體影響力因素</span></a></li><li><a class="toc-strong-link" href="#card-46"><span>情境影響力因素</span><span class="toc-stars" aria-label="1 顆星">★</span></a></li><li><a class="toc-strong-link" href="#card-47"><span>服務品質構面</span><span class="toc-stars" aria-label="1 顆星">★</span></a></li></ul>
+      </nav>
+    </details>
+  </div>
+</header>
+<main class="shell reader" id="reader">
+  <nav class="categories" aria-label="圖卡分類">
+    <a href="#card-01" data-group="flow">流程與順序</a>
+    <a href="#card-15" data-group="matrix">井字表格</a>
+    <a href="#card-20" data-group="strong">加強考點</a>
+  </nav>
+  <div class="sort-bar" id="strong-sort" hidden>
+    <span id="sort-label">排列</span>
+    <div class="sort-buttons" role="group" aria-labelledby="sort-label">
+      <button type="button" data-sort="original" aria-pressed="true">原文順序</button>
+      <button type="button" data-sort="stars" aria-pressed="false">★ 優先</button>
+    </div>
+  </div>
+  <div id="slides">
+    <article id="card-01" class="slide" data-group="flow" aria-labelledby="card-01-title"><h2 class="slide-title" id="card-01-title">行銷管理五步驟</h2><ol class="steps" role="list"><li class="step"><span class="step-number" aria-hidden="true">1</span><span>研究</span></li><li class="step"><span class="step-number" aria-hidden="true">2</span><span>STP</span></li><li class="step"><span class="step-number" aria-hidden="true">3</span><span>行銷組合</span></li><li class="step"><span class="step-number" aria-hidden="true">4</span><span>執行</span></li><li class="step"><span class="step-number" aria-hidden="true">5</span><span>控制</span></li></ol></article>
+<article id="card-02" class="slide" data-group="flow" aria-labelledby="card-02-title"><h2 class="slide-title" id="card-02-title">行銷結構方案</h2><ol class="steps" role="list"><li class="step"><span class="step-number" aria-hidden="true">1</span><span>重點摘要</span></li><li class="step"><span class="step-number" aria-hidden="true">2</span><span>行銷情境</span></li><li class="step"><span class="step-number" aria-hidden="true">3</span><span>機會與問題分析</span></li><li class="step"><span class="step-number" aria-hidden="true">4</span><span>目標</span></li><li class="step"><span class="step-number" aria-hidden="true">5</span><span>行銷策略</span></li><li class="step"><span class="step-number" aria-hidden="true">6</span><span>行動方針</span></li><li class="step"><span class="step-number" aria-hidden="true">7</span><span>預計損益表</span></li><li class="step"><span class="step-number" aria-hidden="true">8</span><span>行銷控制</span></li></ol></article>
+<article id="card-03" class="slide" data-group="flow" aria-labelledby="card-03-title"><h2 class="slide-title" id="card-03-title">新產品開發步驟</h2><ol class="steps" role="list"><li class="step"><span class="step-number" aria-hidden="true">1</span><span>創意發想</span></li><li class="step"><span class="step-number" aria-hidden="true">2</span><span>創意篩選</span></li><li class="step"><span class="step-number" aria-hidden="true">3</span><span>概念發展與測試</span></li><li class="step"><span class="step-number" aria-hidden="true">4</span><span>商業分析</span></li><li class="step"><span class="step-number" aria-hidden="true">5</span><span>產品開發與測試</span></li><li class="step"><span class="step-number" aria-hidden="true">6</span><span>試銷</span></li><li class="step"><span class="step-number" aria-hidden="true">7</span><span>上市</span></li></ol></article>
+<article id="card-04" class="slide" data-group="flow" aria-labelledby="card-04-title"><h2 class="slide-title" id="card-04-title">推廣計畫步驟</h2><ol class="steps" role="list"><li class="step"><span class="step-number" aria-hidden="true">1</span><span>界定目標對象</span></li><li class="step"><span class="step-number" aria-hidden="true">2</span><span>設定推廣目標</span></li><li class="step"><span class="step-number" aria-hidden="true">3</span><span>編製推廣預算</span></li><li class="step"><span class="step-number" aria-hidden="true">4</span><span>擬定推廣組合</span></li></ol><aside class="note"><h3>相關工作</h3><ul><li>設計訊息</li><li>評估競爭環境</li><li>選擇溝通管道與媒體</li><li>整合行銷傳播</li></ul></aside></article>
+<article id="card-05" class="slide" data-group="flow" aria-labelledby="card-05-title"><h2 class="slide-title" id="card-05-title">人員銷售步驟</h2><ol class="steps" role="list"><li class="step"><span class="step-number" aria-hidden="true">1</span><span>尋找商機</span></li><li class="step"><span class="step-number" aria-hidden="true">2</span><span>選擇銷售商機</span></li><li class="step"><span class="step-number" aria-hidden="true">3</span><span>接觸前準備</span></li><li class="step"><span class="step-number" aria-hidden="true">4</span><span>發展提案簡報</span></li><li class="step"><span class="step-number" aria-hidden="true">5</span><span>處理質疑</span></li><li class="step"><span class="step-number" aria-hidden="true">6</span><span>結束銷售</span></li><li class="step"><span class="step-number" aria-hidden="true">7</span><span>跟催追蹤</span></li></ol></article>
+<article id="card-06" class="slide" data-group="flow" aria-labelledby="card-06-title"><h2 class="slide-title" id="card-06-title">AIDA</h2><p class="slide-subtitle">顧客受推廣訊息影響順序</p><ol class="steps" role="list"><li class="step"><span class="step-number" aria-hidden="true">A</span><span>注意</span></li><li class="step"><span class="step-number" aria-hidden="true">I</span><span>興趣</span></li><li class="step"><span class="step-number" aria-hidden="true">D</span><span>慾望</span></li><li class="step"><span class="step-number" aria-hidden="true">A</span><span>行動</span></li></ol></article>
+<article id="card-07" class="slide" data-group="flow" aria-labelledby="card-07-title"><h2 class="slide-title" id="card-07-title">反應層級</h2><ol class="steps" role="list"><li class="step"><span class="step-number" aria-hidden="true">1</span><span>知曉</span></li><li class="step"><span class="step-number" aria-hidden="true">2</span><span>了解</span></li><li class="step"><span class="step-number" aria-hidden="true">3</span><span>喜愛</span></li><li class="step"><span class="step-number" aria-hidden="true">4</span><span>偏好</span></li><li class="step"><span class="step-number" aria-hidden="true">5</span><span>確信</span></li><li class="step"><span class="step-number" aria-hidden="true">6</span><span>購買</span></li></ol></article>
+<article id="card-08" class="slide" data-group="flow" aria-labelledby="card-08-title"><h2 class="slide-title" id="card-08-title">組織採購步驟</h2><ol class="steps" role="list"><li class="step"><span class="step-number" aria-hidden="true">1</span><span>問題確認</span></li><li class="step"><span class="step-number" aria-hidden="true">2</span><span>一般需求描述</span></li><li class="step"><span class="step-number" aria-hidden="true">3</span><span>設定產品規格</span></li><li class="step"><span class="step-number" aria-hidden="true">4</span><span>尋求供應商</span></li><li class="step"><span class="step-number" aria-hidden="true">5</span><span>徵求報價</span></li><li class="step"><span class="step-number" aria-hidden="true">6</span><span>選擇供應商</span></li><li class="step"><span class="step-number" aria-hidden="true">7</span><span>實際訂約採購</span></li><li class="step"><span class="step-number" aria-hidden="true">8</span><span>績效評估</span></li></ol></article>
+<article id="card-09" class="slide" data-group="flow" aria-labelledby="card-09-title"><h2 class="slide-title" id="card-09-title">消費者購買階段</h2><ol class="steps" role="list"><li class="step"><span class="step-number" aria-hidden="true">1</span><span>發現需求</span></li><li class="step"><span class="step-number" aria-hidden="true">2</span><span>搜尋資訊</span></li><li class="step"><span class="step-number" aria-hidden="true">3</span><span>評估方案</span></li><li class="step"><span class="step-number" aria-hidden="true">4</span><span>購買決策</span></li><li class="step"><span class="step-number" aria-hidden="true">5</span><span>購後行為</span></li></ol></article>
+<article id="card-10" class="slide" data-group="flow" aria-labelledby="card-10-title"><h2 class="slide-title" id="card-10-title">AIETA 新品採用階段</h2><ol class="steps" role="list"><li class="step"><span class="step-number" aria-hidden="true">A</span><span>知曉</span></li><li class="step"><span class="step-number" aria-hidden="true">I</span><span>興趣</span></li><li class="step"><span class="step-number" aria-hidden="true">E</span><span>評估</span></li><li class="step"><span class="step-number" aria-hidden="true">T</span><span>試用</span></li><li class="step"><span class="step-number" aria-hidden="true">A</span><span>接納</span></li></ol></article>
+<article id="card-11" class="slide" data-group="flow" aria-labelledby="card-11-title"><h2 class="slide-title" id="card-11-title">馬斯洛需求</h2><ol class="steps" role="list"><li class="step"><span class="step-number" aria-hidden="true">1</span><span>生理</span></li><li class="step"><span class="step-number" aria-hidden="true">2</span><span>安全</span></li><li class="step"><span class="step-number" aria-hidden="true">3</span><span>社會</span></li><li class="step"><span class="step-number" aria-hidden="true">4</span><span>尊重</span></li><li class="step"><span class="step-number" aria-hidden="true">5</span><span>自我實現</span></li></ol></article>
+<article id="card-12" class="slide" data-group="flow" aria-labelledby="card-12-title"><h2 class="slide-title" id="card-12-title">PZB 服務品質缺口</h2><ol class="gaps" role="list"><li><p class="gap-label">缺口 1</p><div class="gap-pair"><span>顧客期待</span><span class="gap-arrow" aria-hidden="true">↔</span><span>管理者認知</span></div></li><li><p class="gap-label">缺口 2</p><div class="gap-pair"><span>管理者認知</span><span class="gap-arrow" aria-hidden="true">↔</span><span>服務規格</span></div></li><li><p class="gap-label">缺口 3</p><div class="gap-pair"><span>服務規格</span><span class="gap-arrow" aria-hidden="true">↔</span><span>實際交付</span></div></li><li><p class="gap-label">缺口 4</p><div class="gap-pair"><span>實際交付</span><span class="gap-arrow" aria-hidden="true">↔</span><span>對外承諾</span></div></li><li><p class="gap-label">缺口 5</p><div class="gap-pair"><span>顧客期待</span><span class="gap-arrow" aria-hidden="true">↔</span><span>顧客實際感受</span></div></li></ol></article>
+<article id="card-13" class="slide" data-group="flow" aria-labelledby="card-13-title"><h2 class="slide-title" id="card-13-title">廠商定價目標</h2><ul class="goals" role="list"><li>生存基礎</li><li>社會基礎</li><li>現狀基礎</li><li>品質基礎</li><li>銷售基礎</li><li>利潤基礎</li></ul></article>
+<article id="card-14" class="slide" data-group="flow" aria-labelledby="card-14-title"><h2 class="slide-title" id="card-14-title">溝通要素</h2><p class="slide-subtitle">訊息接收</p><ol class="steps" role="list"><li class="step"><span class="step-number" aria-hidden="true">1</span><span>發送者</span></li><li class="step"><span class="step-number" aria-hidden="true">2</span><span>編碼</span></li><li class="step"><span class="step-number" aria-hidden="true">3</span><span>訊息</span></li><li class="step"><span class="step-number" aria-hidden="true">4</span><span>媒體（載具）</span></li><li class="step"><span class="step-number" aria-hidden="true">5</span><span>解碼</span></li><li class="step"><span class="step-number" aria-hidden="true">6</span><span>收受者</span></li></ol><aside class="note"><h3>其他要素</h3><ul class="short-note"><li>反應</li><li>回饋</li><li>干擾</li></ul></aside></article>
+<article id="card-15" class="slide" data-group="matrix" aria-labelledby="card-15-title"><h2 class="slide-title" id="card-15-title">SWOT</h2><p class="slide-subtitle">內外部分析</p><table class="matrix-table" aria-label="SWOT四格表"><colgroup><col><col><col></colgroup><thead><tr><th><span class="axis">環境 ↓</span><span class="axis">影響 →</span></th><th scope="col">有利</th><th scope="col">不利</th></tr></thead><tbody><tr><th scope="row">內部</th><td>優勢 S</td><td>劣勢 W</td></tr><tr><th scope="row">外部</th><td>機會 O</td><td>威脅 T</td></tr></tbody></table></article>
+<article id="card-16" class="slide" data-group="matrix" aria-labelledby="card-16-title"><h2 class="slide-title" id="card-16-title">BCG 矩陣</h2><table class="matrix-table" aria-label="BCG 矩陣四格表"><colgroup><col><col><col></colgroup><thead><tr><th><span class="axis">市場成長率 ↓</span><span class="axis">相對市場占有率 →</span></th><th scope="col">高</th><th scope="col">低</th></tr></thead><tbody><tr><th scope="row">高</th><td>明星</td><td>問題兒童</td></tr><tr><th scope="row">低</th><td>金牛</td><td>老狗</td></tr></tbody></table></article>
+<article id="card-17" class="slide" data-group="matrix" aria-labelledby="card-17-title"><h2 class="slide-title" id="card-17-title">安索夫矩陣</h2><table class="matrix-table" aria-label="安索夫矩陣四格表"><colgroup><col><col><col></colgroup><thead><tr><th><span class="axis">市場 ↓</span><span class="axis">產品 →</span></th><th scope="col">現有</th><th scope="col">新</th></tr></thead><tbody><tr><th scope="row">現有</th><td>市場滲透</td><td>產品發展</td></tr><tr><th scope="row">新</th><td>市場發展</td><td>多角化</td></tr></tbody></table></article>
+<article id="card-18" class="slide" data-group="matrix" aria-labelledby="card-18-title"><h2 class="slide-title" id="card-18-title">品牌成長策略</h2><table class="matrix-table" aria-label="品牌成長策略四格表"><colgroup><col><col><col></colgroup><thead><tr><th><span class="axis">品牌 ↓</span><span class="axis">產品類別 →</span></th><th scope="col">現有</th><th scope="col">新</th></tr></thead><tbody><tr><th scope="row">現有</th><td>產品線延伸</td><td>品牌延伸</td></tr><tr><th scope="row">新</th><td>多品牌</td><td>新品牌策略</td></tr></tbody></table></article>
+<article id="card-19" class="slide" data-group="matrix" aria-labelledby="card-19-title"><h2 class="slide-title" id="card-19-title">品牌忠誠度</h2><table class="matrix-table" aria-label="品牌忠誠度四格表"><colgroup><col><col><col></colgroup><thead><tr><th><span class="axis">重購 ↓</span><span class="axis">偏好 →</span></th><th scope="col">高</th><th scope="col">低</th></tr></thead><tbody><tr><th scope="row">高</th><td>高度忠誠</td><td>惰性忠誠</td></tr><tr><th scope="row">低</th><td>渴望性忠誠</td><td>無忠誠</td></tr></tbody></table></article>
+<article id="card-20" class="slide" data-group="strong" data-stars="0" aria-labelledby="card-20-title"><h2 class="slide-title" id="card-20-title">全面行銷觀念</h2><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>關係行銷</li><li>內部行銷</li><li>整合行銷</li><li>績效行銷</li></ul></div></div></article>
+<article id="card-21" class="slide" data-group="strong" data-stars="0" aria-labelledby="card-21-title"><h2 class="slide-title" id="card-21-title">行銷效用</h2><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>空間效用</li><li>時間效用</li></ul></div><div class="point-group"><ul class="point-list" role="list"><li>資訊效用</li><li>價值效用</li><li>擁有效用</li></ul></div><div class="point-group"><ul class="point-list" role="list"><li>形式效用</li><li>數量效用</li><li>組合效用</li></ul></div></div></article>
+<article id="card-22" class="slide" data-group="strong" data-stars="0" aria-labelledby="card-22-title"><h2 class="slide-title" id="card-22-title">競爭模式</h2><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>本質競爭</li><li>慾望競爭</li><li>型式競爭</li><li>品牌競爭</li></ul></div></div></article>
+<article id="card-23" class="slide" data-group="strong" data-stars="0" aria-labelledby="card-23-title"><h2 class="slide-title" id="card-23-title">SMART 目標</h2><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>具體</li><li>可衡量</li><li>可達成</li><li>相關</li><li>有時限</li></ul></div></div></article>
+<article id="card-24" class="slide" data-group="strong" data-stars="0" aria-labelledby="card-24-title"><h2 class="slide-title" id="card-24-title">產品差異化構面</h2><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>產品</li><li>人員</li><li>服務</li><li>形象</li></ul></div></div></article>
+<article id="card-25" class="slide" data-group="strong" data-stars="1" aria-labelledby="card-25-title"><div class="point-heading"><h2 class="slide-title" id="card-25-title">產品定位方法</h2><span class="priority" aria-label="1 顆星">★</span></div><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>產品屬性定位</li><li>利益定位</li><li>使用者定位</li><li>競爭者定位</li><li>用途定位</li><li>結合定位</li></ul></div></div></article>
+<article id="card-26" class="slide" data-group="strong" data-stars="0" aria-labelledby="card-26-title"><h2 class="slide-title" id="card-26-title">異質市場</h2><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>購買目的</li><li>購買行為</li><li>偏好</li></ul></div></div></article>
+<article id="card-27" class="slide" data-group="strong" data-stars="1" aria-labelledby="card-27-title"><div class="point-heading"><h2 class="slide-title" id="card-27-title">有效市場區隔</h2><span class="priority" aria-label="1 顆星">★</span></div><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>可衡量性</li><li>足量性</li><li>可行動性</li><li>可接近性</li><li>可區別性</li></ul></div></div></article>
+<article id="card-28" class="slide" data-group="strong" data-stars="0" aria-labelledby="card-28-title"><h2 class="slide-title" id="card-28-title">目標市場評估</h2><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>規模與成長性</li><li>結構吸引力</li><li>產品與市場契合</li><li>競爭者狀況</li><li>有效區別性</li><li>企業目標與資源</li></ul></div></div></article>
+<article id="card-29" class="slide" data-group="strong" data-stars="0" aria-labelledby="card-29-title"><h2 class="slide-title" id="card-29-title">市場覆蓋</h2><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>單一區隔集中化</li><li>產品專業化</li><li>市場專業化</li><li>選擇性專業化</li><li>全市場覆蓋</li></ul></div></div></article>
+<article id="card-30" class="slide" data-group="strong" data-stars="0" aria-labelledby="card-30-title"><h2 class="slide-title" id="card-30-title">影響創新擴散速度</h2><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>相關利益</li><li>複雜度</li><li>相容性</li><li>可試用性</li><li>可觀察性</li></ul></div></div></article>
+<article id="card-31" class="slide" data-group="strong" data-stars="1" aria-labelledby="card-31-title"><div class="point-heading"><h2 class="slide-title" id="card-31-title">品牌特色</h2><span class="priority" aria-label="1 顆星">★</span></div><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>屬性</li><li>利益</li><li>價值</li><li>文化</li><li>個性</li><li>使用者</li></ul></div></div></article>
+<article id="card-32" class="slide" data-group="strong" data-stars="1" aria-labelledby="card-32-title"><div class="point-heading"><h2 class="slide-title" id="card-32-title">品牌權益資產</h2><span class="priority" aria-label="1 顆星">★</span></div><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>品牌知名度</li><li>品牌忠誠度</li><li>品牌聯想</li><li>知覺品質</li><li>其他專屬品牌資產</li></ul></div></div></article>
+<article id="card-33" class="slide" data-group="strong" data-stars="0" aria-labelledby="card-33-title"><h2 class="slide-title" id="card-33-title">決定定價內在因素</h2><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>產品成本</li><li>產品性質</li><li>行銷目標</li><li>行銷組合策略</li></ul></div></div></article>
+<article id="card-34" class="slide" data-group="strong" data-stars="0" aria-labelledby="card-34-title"><h2 class="slide-title" id="card-34-title">決定定價外在因素</h2><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>市場經濟環境</li><li>競爭者價格</li><li>其他外在因素(政府法令、社會大眾)</li></ul></div></div></article>
+<article id="card-35" class="slide" data-group="strong" data-stars="0" aria-labelledby="card-35-title"><h2 class="slide-title" id="card-35-title">促銷定價缺點</h2><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>壓縮毛利</li><li>養成折扣習慣</li><li>提前透支需求</li><li>降低顧客參考價</li><li>價格戰</li></ul></div></div></article>
+<article id="card-36" class="slide" data-group="strong" data-stars="0" aria-labelledby="card-36-title"><h2 class="slide-title" id="card-36-title">行銷通路的選擇</h2><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>通路目標</li><li>目標市場特性</li><li>價格政策</li><li>產品特性和形象</li><li>中間商特性和能力</li><li>公司資源</li><li>行銷宏觀環境</li></ul></div></div></article>
+<article id="card-37" class="slide" data-group="strong" data-stars="0" aria-labelledby="card-37-title"><h2 class="slide-title" id="card-37-title">通路衝突原因</h2><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>目標不一致</li><li>促銷與定價失衡</li><li>區域與客群重疊</li><li>認知溝通不足</li><li>資源利益分配不均</li><li>角色權責不明</li></ul></div></div></article>
+<article id="card-38" class="slide" data-group="strong" data-stars="1" aria-labelledby="card-38-title"><div class="point-heading"><h2 class="slide-title" id="card-38-title">行銷預算考量</h2><span class="priority" aria-label="1 顆星">★</span></div><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>目標任務</li><li>目標受眾</li><li>媒體成本</li><li>資源預期效益</li></ul></div></div></article>
+<article id="card-39" class="slide" data-group="strong" data-stars="2" aria-labelledby="card-39-title"><div class="point-heading"><h2 class="slide-title" id="card-39-title">廣告預算參考因素</h2><span class="priority" aria-label="2 顆星">★★</span></div><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>產品生命週期</li><li>市場占有率與顧客基礎</li><li>所需廣告頻率</li><li>競爭程度和訊息干擾</li><li>產品替代性和差異化</li></ul></div></div></article>
+<article id="card-40" class="slide" data-group="strong" data-stars="0" aria-labelledby="card-40-title"><h2 class="slide-title" id="card-40-title">廣告類型</h2><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>前導型</li><li>競爭型</li><li>提醒型</li><li>機構型</li><li>比較型</li></ul></div></div></article>
+<article id="card-41" class="slide" data-group="strong" data-stars="0" aria-labelledby="card-41-title"><h2 class="slide-title" id="card-41-title">評估廣告效果</h2><div class="point-groups"><div class="point-group"><h3 class="point-group-label">事前測試</h3><ul class="point-list" role="list"><li>直接評分</li><li>組合測試</li><li>實驗測試</li></ul></div><div class="point-group"><h3 class="point-group-label">事後測試</h3><ul class="point-list" role="list"><li>回想測試</li><li>辨識測試</li></ul></div></div></article>
+<article id="card-42" class="slide" data-group="strong" data-stars="0" aria-labelledby="card-42-title"><h2 class="slide-title" id="card-42-title">購買資訊決策</h2><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>例行決策</li><li>有限決策</li><li>廣泛決策</li></ul></div></div></article>
+<article id="card-43" class="slide" data-group="strong" data-stars="2" aria-labelledby="card-43-title"><div class="point-heading"><h2 class="slide-title" id="card-43-title">購前資訊搜尋因素</h2><span class="priority" aria-label="2 顆星">★★</span></div><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>價格高</li><li>產品複雜度高</li><li>產品規格差異大</li><li>知覺風險</li><li>涉入程度高</li><li>購買頻率低</li><li>新奇不熟悉</li><li>事前難預料</li></ul></div></div></article>
+<article id="card-44" class="slide" data-group="strong" data-stars="1" aria-labelledby="card-44-title"><div class="point-heading"><h2 class="slide-title" id="card-44-title">消費價值</h2><span class="priority" aria-label="1 顆星">★</span></div><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>功能價值</li><li>社會價值</li><li>情感價值</li><li>求知價值</li><li>條件價值</li></ul></div></div></article>
+<article id="card-45" class="slide" data-group="strong" data-stars="0" aria-labelledby="card-45-title"><h2 class="slide-title" id="card-45-title">群體影響力因素</h2><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>產品</li><li>群體</li><li>個人</li></ul></div></div></article>
+<article id="card-46" class="slide" data-group="strong" data-stars="1" aria-labelledby="card-46-title"><div class="point-heading"><h2 class="slide-title" id="card-46-title">情境影響力因素</h2><span class="priority" aria-label="1 顆星">★</span></div><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>實體環境</li><li>社交環境</li><li>時間</li><li>購買目的</li><li>暫時狀態</li></ul></div></div></article>
+<article id="card-47" class="slide" data-group="strong" data-stars="1" aria-labelledby="card-47-title"><div class="point-heading"><h2 class="slide-title" id="card-47-title">服務品質構面</h2><span class="priority" aria-label="1 顆星">★</span></div><div class="point-groups"><div class="point-group"><ul class="point-list" role="list"><li>有形性</li><li>確保性</li><li>可靠性</li><li>反應性</li><li>同理心</li></ul></div></div></article>
+  </div>
+</main>
+<footer class="bottom" id="pager" hidden>
+  <nav class="shell bottom-inner" aria-label="換卡">
+    <button type="button" class="pager-button" id="prev"><span aria-hidden="true">← </span>上一張</button>
+    <p class="counter" aria-live="polite"><strong id="position">1</strong> / <span id="total">47</span></p>
+    <button type="button" class="pager-button next" id="next">下一張<span aria-hidden="true"> →</span></button>
+  </nav>
+</footer>
+<script>
+  const deck = document.getElementById("slides");
+  const originalSlides = [...deck.querySelectorAll(".slide")];
+  const strongSlides = originalSlides.filter((slide) => slide.dataset.group === "strong");
+  const regularSlides = originalSlides.filter((slide) => slide.dataset.group !== "strong");
+  const sortBar = document.getElementById("strong-sort");
+  const sortButtons = [...sortBar.querySelectorAll("button")];
+  const strongContents = document.getElementById("strong-contents");
+  const strongLinks = new Map([...strongContents.querySelectorAll("li")].map((row) => [
+    row.querySelector("a").hash.slice(1), row
+  ]));
+  let slides = originalSlides;
+  const catalog = document.getElementById("catalog");
+  const menuButton = catalog.querySelector("summary");
+  const tocLinks = [...catalog.querySelectorAll("a")];
+  const categories = [...document.querySelectorAll(".categories a")];
+  const previous = document.getElementById("prev");
+  const next = document.getElementById("next");
+  const position = document.getElementById("position");
+  const lastInGroup = new Map(categories.map((link) => [
+    link.dataset.group, originalSlides.find((slide) => slide.dataset.group === link.dataset.group).id
+  ]));
+  let index = location.hash ? slides.findIndex((slide) => "#" + slide.id === location.hash) : 0;
+
+  function markCurrent(element, selected, value) {
+    if (selected) element.setAttribute("aria-current", value);
+    else element.removeAttribute("aria-current");
+  }
+
+  function show(indexToShow, scrollToStart = true) {
+    index = Math.min(slides.length - 1, Math.max(0, indexToShow));
+    const active = slides[index];
+    for (const slide of slides) slide.hidden = slide !== active;
+    for (const item of tocLinks) markCurrent(item, item.hash === "#" + active.id, "location");
+    for (const tab of categories) markCurrent(tab, tab.dataset.group === active.dataset.group, "true");
+    lastInGroup.set(active.dataset.group, active.id);
+    sortBar.hidden = active.dataset.group !== "strong";
+    position.textContent = index + 1;
+    previous.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
+    if (scrollToStart) {
+      try { history.replaceState(null, "", "#" + active.id); }
+      catch (_) { /* Some local HTML viewers restrict URL changes. */ }
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function move(offset) {
+    const target = index + offset;
+    if (target >= 0 && target < slides.length) show(target);
+  }
+
+  for (const [offset, button] of [[-1, previous], [1, next]]) {
+    button.addEventListener("click", () => move(offset));
+  }
+  for (const tab of categories) {
+    tab.addEventListener("click", (event) => {
+      event.preventDefault();
+      show(slides.findIndex((slide) => slide.id === lastInGroup.get(tab.dataset.group)));
+    });
+  }
+  for (const sortButton of sortButtons) {
+    sortButton.addEventListener("click", () => {
+      if (sortButton.getAttribute("aria-pressed") === "true") return;
+      const ordered = sortButton.dataset.sort === "stars"
+        ? [...strongSlides].sort((a, b) => Number(b.dataset.stars) - Number(a.dataset.stars))
+        : strongSlides;
+      slides = [...regularSlides, ...ordered];
+      for (const slide of ordered) strongContents.append(strongLinks.get(slide.id));
+      for (const button of sortButtons) button.setAttribute("aria-pressed", String(button === sortButton));
+      show(regularSlides.length);
+    });
+  }
+  catalog.addEventListener("toggle", () => {
+    if (!catalog.open) return;
+    const box = catalog.querySelector(".catalog-box");
+    const current = box.querySelector('[aria-current="location"]');
+    if (current) {
+      box.scrollTop += current.getBoundingClientRect().top - box.getBoundingClientRect().top - 42;
+    }
+  });
+  for (const item of tocLinks) {
+    item.addEventListener("click", (event) => {
+      event.preventDefault();
+      catalog.open = false;
+      if (event.detail === 0) menuButton.focus();
+      show(slides.findIndex((slide) => "#" + slide.id === item.hash));
+    });
+  }
+  document.addEventListener("click", (event) => {
+    if (catalog.open && !catalog.contains(event.target)) catalog.open = false;
+  });
+  document.addEventListener("keydown", (event) => {
+    if (catalog.open) {
+      if (event.key === "Escape") {
+        catalog.open = false;
+        menuButton.focus();
+      }
+      return;
+    }
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const offset = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (offset) {
+      event.preventDefault();
+      move(offset);
+    }
+  });
+
+  let touchStart;
+  deck.addEventListener("touchstart", (event) => {
+    touchStart = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  deck.addEventListener("touchcancel", () => { touchStart = null; }, { passive: true });
+  deck.addEventListener("touchend", (event) => {
+    const start = touchStart;
+    touchStart = null;
+    if (!start || event.touches.length || catalog.open) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    if (Math.abs(dx) >= 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+      if (event.cancelable) event.preventDefault();
+      move(dx < 0 ? 1 : -1);
+    }
+  }, { passive: false });
+
+  document.getElementById("total").textContent = slides.length;
+  show(index, false);
+  document.body.classList.add("enhanced");
+  document.getElementById("pager").hidden = false;
+</script>
+</body>
+</html>
+
